@@ -61,9 +61,10 @@ def main():
         m.select_set(True)
     bpy.context.view_layer.objects.active = meshes[0]
     bpy.ops.mt_framework.mmd_bind_body()
-    meshes[0].name = slot
+    d = meshes[0].dimensions
     log("bound:", meshes[0].name, "parent:", meshes[0].parent.name,
-        "vgroups:", len(meshes[0].vertex_groups), "verts:", len(meshes[0].data.vertices))
+        "vgroups:", len(meshes[0].vertex_groups), "verts:", len(meshes[0].data.vertices),
+        "dims: %.3f %.3f %.3f" % (d.x, d.y, d.z))
 
     deselect()
     meshes[0].select_set(True)

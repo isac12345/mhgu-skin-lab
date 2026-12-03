@@ -74,6 +74,23 @@ def main():
     bpy.ops.mt_framework.export_mod(filepath=os.path.abspath("out/body.arc"))
     log("out:", [(f, os.path.getsize(os.path.join("out", f))) for f in os.listdir("out")])
 
+    # Empty arcs for the remaining slots so vanilla armor pieces do not show.
+    base = os.environ.get("PARTS", "test/parts")
+    for part in ("arm", "helm", "leg", "wst"):
+        src = os.path.join(base, part + ".arc")
+        if not os.path.exists(src):
+            log("no template for", part)
+            continue
+        bpy.ops.wm.read_factory_settings(use_empty=True)
+        bpy.ops.mt_framework.import_arc(filepath=os.path.abspath(src))
+        for o in [o for o in bpy.data.objects if o.type == "MESH"]:
+            bpy.data.objects.remove(o, do_unlink=True)
+        deselect()
+        bpy.ops.mt_framework.export_mod(filepath=os.path.abspath("out/%s.arc" % part))
+        log(part, "empty export:", os.path.getsize("out/%s.arc" % part))
+
+    log("out:", [(f, os.path.getsize(os.path.join("out", f))) for f in sorted(os.listdir("out"))])
+
 
 try:
     main()

@@ -1,0 +1,52 @@
+name: build-skin
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: System libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libx11-6 libxi6 libxxf86vm1 libxfixes3 \
+            libxrender1 libgl1 libsm6 libice6 libxkbcommon0 libegl1 libgles2
+
+      - name: Blender 3.0.1
+        run: |
+          curl -fsSL -o blender.tar.xz \
+            https://download.blender.org/release/Blender3.0/blender-3.0.1-linux-x64.tar.xz
+          tar -xf blender.tar.xz
+          echo "$PWD/blender-3.0.1-linux-x64" >> "$GITHUB_PATH"
+
+      - name: Addons
+        run: |
+          ADDONS="$HOME/.config/blender/3.0/scripts/addons"
+          mkdir -p "$ADDONS"
+          git clone --depth 1 -b clean https://github.com/Daozaa/MT_Framework_Tools.git addon
+          cp -r addon/MT_Framework_Tools "$ADDONS/"
+          curl -fsSL -o mmdtools.zip \
+            https://github.com/MMD-Blender/blender_mmd_tools/releases/download/v2.10.3/mmd_tools-v2.10.3.zip
+          unzip -q mmdtools.zip -d "$ADDONS/"
+
+      - name: Model (Camellya / WuWa)
+        run: |
+          mkdir -p model
+          curl -fsSL -o model.zip \
+            "https://archive.org/download/kuro-games-mmd-model-archive/Wuthering%20Waves/Camellya/Camellya.zip"
+          unzip -q -O UTF-8 model.zip -d model
+
+      - name: Build
+        run: blender --background --python build_skin.py
+
+      - name: Upload result
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: skin-out
+          path: out/
+          if-no-files-found: warn

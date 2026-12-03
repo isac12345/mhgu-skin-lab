@@ -89,6 +89,7 @@ def main():
             log("no template for", part)
             continue
         bpy.ops.wm.read_factory_settings(use_empty=True)
+        addon_utils.enable("MT_Framework_Tools", default_set=True)
         bpy.ops.mt_framework.import_arc(filepath=os.path.abspath(src))
         for o in [o for o in bpy.data.objects if o.type == "MESH"]:
             bpy.data.objects.remove(o, do_unlink=True)

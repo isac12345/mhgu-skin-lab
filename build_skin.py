@@ -21,7 +21,6 @@ def main():
     addon_utils.enable("mmd_tools", default_set=True)
 
     pmx = sorted(glob.glob("model/**/*.pmx", recursive=True))
-    log("pmx:", pmx)
     bpy.ops.mmd_tools.import_model(
         filepath=os.path.abspath(pmx[0]),
         scale=0.08,
@@ -37,14 +36,15 @@ def main():
     bpy.context.view_layer.objects.active = mmd
     for op in ("mmd_apply_t_pose", "mmd_bake_grip"):
         getattr(bpy.ops.mt_framework, op)()
-        log(op, "ok")
 
-    bpy.ops.mt_framework.import_arc(filepath=os.path.abspath("test/body.arc"))
+    tpl = os.environ.get("TPL", "test/body_galbrena.arc")
+    bpy.ops.mt_framework.import_arc(filepath=os.path.abspath(tpl))
     mt = bpy.data.objects["MT_Armature"]
-    tpl = [o for o in bpy.data.objects if o.type == "MESH"]
-    log("template meshes:", [(o.name, len(o.data.vertices)) for o in tpl])
-    slots = sorted(o.name for o in tpl)
-    for o in tpl:
+    tpl_meshes = [o for o in bpy.data.objects if o.type == "MESH" and o.find_armature() == mt]
+    log("tpl:", tpl, "mt bones:", len(mt.data.bones), "tpl meshes:", len(tpl_meshes),
+        [o.name for o in tpl_meshes[:3]], "verts:", sum(len(o.data.vertices) for o in tpl_meshes))
+    slot = tpl_meshes[0].name if tpl_meshes else "000_body"
+    for o in tpl_meshes:
         bpy.data.objects.remove(o, do_unlink=True)
     bpy.context.view_layer.update()
 
@@ -61,12 +61,9 @@ def main():
         m.select_set(True)
     bpy.context.view_layer.objects.active = meshes[0]
     bpy.ops.mt_framework.mmd_bind_body()
-    log("bind ok, parent:", meshes[0].parent.name if meshes[0].parent else None,
-        "vgroups:", len(meshes[0].vertex_groups))
-
-    # The exporter matches template slots by the Mesh_NNN suffix.
-    meshes[0].name = slots[0] if slots else "Mesh_0"
-    log("renamed to:", meshes[0].name)
+    meshes[0].name = slot
+    log("bound:", meshes[0].name, "parent:", meshes[0].parent.name,
+        "vgroups:", len(meshes[0].vertex_groups), "verts:", len(meshes[0].data.vertices))
 
     deselect()
     meshes[0].select_set(True)

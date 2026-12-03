@@ -70,8 +70,15 @@ def main():
     bpy.context.view_layer.objects.active = meshes[0]
     log("selected:", [o.name for o in bpy.context.selected_objects])
 
+    textured = False
+    try:
+        bpy.ops.mt_framework.make_atlas(size="2048")
+        textured = True
+    except Exception:
+        traceback.print_exc()
+
     os.makedirs("out", exist_ok=True)
-    bpy.ops.mt_framework.export_mod(filepath=os.path.abspath("out/body.arc"))
+    bpy.ops.mt_framework.export_mod(filepath=os.path.abspath("out/body.arc"), embed_atlas=textured)
     log("out:", [(f, os.path.getsize(os.path.join("out", f))) for f in os.listdir("out")])
 
     # Empty arcs for the remaining slots so vanilla armor pieces do not show.

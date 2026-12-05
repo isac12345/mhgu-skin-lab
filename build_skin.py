@@ -1,10 +1,14 @@
 """Headless MHGU skin build: MMD PMX -> rig to MHGU body -> export .arc."""
 import glob
 import os
+import sys
 import traceback
 
 import addon_utils
 import bpy
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import lab_diag as D  # noqa: E402
 
 
 def log(*a):
@@ -44,9 +48,16 @@ def main():
     log("tpl:", tpl, "mt bones:", len(mt.data.bones), "tpl meshes:", len(tpl_meshes),
         [o.name for o in tpl_meshes[:3]], "verts:", sum(len(o.data.vertices) for o in tpl_meshes))
     slot = tpl_meshes[0].name if tpl_meshes else "000_body"
+    os.makedirs("diag", exist_ok=True)
+    tpl_rec = D.measure("template", mt, tpl_meshes)
+    tpl_bb = D.mesh_bbox(tpl_meshes)
+    D.soft_preview("template", mt, tpl_meshes)
     for o in tpl_meshes:
         bpy.data.objects.remove(o, do_unlink=True)
     bpy.context.view_layer.update()
+
+    pre_meshes = [o for o in bpy.data.objects if o.type == "MESH" and o.find_armature() == mmd]
+    before_rec = D.measure("mmd_before_align", mt, pre_meshes)
 
     deselect()
     mmd.select_set(True)
@@ -56,6 +67,10 @@ def main():
         log(op, "ok")
 
     meshes = [o for o in bpy.data.objects if o.type == "MESH" and o.find_armature() == mmd]
+    after_rec = D.measure("after_align", mt, meshes)
+    D.log_scale_change(before_rec, after_rec)
+    D.compare_to_template(tpl_rec, after_rec)
+    D.soft_preview("after_align", mt, meshes, tpl_bb)
     deselect()
     for m in meshes:
         m.select_set(True)
@@ -65,6 +80,12 @@ def main():
     log("bound:", meshes[0].name, "parent:", meshes[0].parent.name,
         "vgroups:", len(meshes[0].vertex_groups), "verts:", len(meshes[0].data.vertices),
         "dims: %.3f %.3f %.3f" % (d.x, d.y, d.z))
+    log("scale: mesh.scale", tuple(round(v, 5) for v in meshes[0].scale),
+        "mesh world scale", tuple(round(v, 5) for v in meshes[0].matrix_world.to_scale()),
+        "MT world scale", tuple(round(v, 5) for v in mt.matrix_world.to_scale()))
+    bound_rec = D.measure("after_bind", mt, [meshes[0]])
+    D.compare_to_template(tpl_rec, bound_rec)
+    D.soft_preview("after_bind", mt, [meshes[0]], tpl_bb)
 
     deselect()
     meshes[0].select_set(True)
@@ -77,6 +98,12 @@ def main():
         textured = True
     except Exception:
         traceback.print_exc()
+
+    D.wb_render("preview.png", mt, [meshes[0]], "front")
+    D.wb_render("preview_side.png", mt, [meshes[0]], "side")
+    deselect()
+    meshes[0].select_set(True)
+    bpy.context.view_layer.objects.active = meshes[0]
 
     os.makedirs("out", exist_ok=True)
     bpy.ops.mt_framework.export_mod(filepath=os.path.abspath("out/body.arc"), embed_atlas=textured)
@@ -100,8 +127,13 @@ def main():
 
     log("out:", [(f, os.path.getsize(os.path.join("out", f))) for f in sorted(os.listdir("out"))])
 
+    # Round trip: import the exported body.arc into a clean scene and count meshes.
+    D.roundtrip("out/body.arc")
+
 
 try:
     main()
 except Exception:
     traceback.print_exc()
+finally:
+    D.dump_report()

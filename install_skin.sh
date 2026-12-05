@@ -3,7 +3,7 @@
 set -e
 SRC="$1"
 NAME="$2"
-DEST="/sdcard/MHGU/mods/skin-loader-skins/romfs/nativeNX/arc/skins/$NAME/romfs/nativeNX/arc/player/com/f/001"
+DEST="/sdcard/MHGU/mods/skin-loader-skins/romfs/nativeNX/arc/skins/$NAME/romfs/nativeNX/arc/player/com/f/002"
 rm -rf "/sdcard/MHGU/mods/skin-loader-skins/romfs/nativeNX/arc/skins/$NAME"
 mkdir -p "$DEST"
 for p in body arm helm leg wst; do

@@ -2,6 +2,11 @@ name: build-skin
 
 on:
   workflow_dispatch:
+    inputs:
+      package:
+        description: "Susun paket pasang skin (romfs/.../com/f/002). Aktifkan HANYA setelah preview terlihat benar."
+        type: boolean
+        default: false
 
 jobs:
   build:
@@ -14,7 +19,8 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y libx11-6 libxi6 libxxf86vm1 libxfixes3 \
-            libxrender1 libgl1 libsm6 libice6 libxkbcommon0 libegl1 libgles2
+            libxrender1 libgl1 libsm6 libice6 libxkbcommon0 libegl1 libgles2 \
+            xvfb libgl1-mesa-dri
 
       - name: Blender 3.0.1
         run: |
@@ -41,7 +47,25 @@ jobs:
           unzip -q -O UTF-8 model.zip -d model
 
       - name: Build
-        run: blender --background --python build_skin.py
+        run: |
+          mkdir -p diag out
+          xvfb-run -a -s "-screen 0 1280x1024x24" blender --background --python build_skin.py 2>&1 | tee diag/build-log.txt
+
+      - name: Static inspect (tanpa Blender)
+        if: always()
+        run: |
+          mkdir -p diag
+          python3 tools/inspect_arc.py test/body_galbrena.arc out/body.arc out/arm.arc 2>&1 | tee diag/inspect_arc.txt
+          grep -E "\[LAB\]|ROUNDTRIP|meshtype|导出校验|顶点最大|网格最低" diag/build-log.txt > diag/lab-summary.txt || true
+
+      - name: Package skin (hanya jika diminta)
+        if: ${{ inputs.package }}
+        run: |
+          D="skin-package/skins/Camellya/romfs/nativeNX/arc/player/com/f/002"
+          mkdir -p "$D"
+          for p in body arm helm leg wst; do cp "out/$p.arc" "$D/$p.arc"; done
+          (cd skin-package && find . -type f | sort > ../diag/package-files.txt)
+          cat diag/package-files.txt
 
       - name: Upload result
         if: always()
@@ -50,3 +74,19 @@ jobs:
           name: skin-out
           path: out/
           if-no-files-found: warn
+
+      - name: Upload diagnostics (preview, laporan skala, log)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: diag
+          path: diag/
+          if-no-files-found: warn
+
+      - name: Upload skin package
+        if: ${{ inputs.package }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: skin-package
+          path: skin-package/
+          if-no-files-found: error

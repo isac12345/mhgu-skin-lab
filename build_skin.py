@@ -62,7 +62,11 @@ def main():
     deselect()
     mmd.select_set(True)
     bpy.context.view_layer.objects.active = mmd
+    skip_align = os.environ.get("SKIP_ALIGN") == "1"
     for op in ("mmd_align_body", "mmd_migrate_bones"):
+        if op == "mmd_align_body" and skip_align:
+            log("SKIP_ALIGN=1: mmd_align_body dilewati (tinggi mesh tetap)")
+            continue
         getattr(bpy.ops.mt_framework, op)()
         log(op, "ok")
 

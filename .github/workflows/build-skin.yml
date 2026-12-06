@@ -3,6 +3,10 @@ name: build-skin
 on:
   workflow_dispatch:
     inputs:
+      skip_align:
+        description: "Lewati mmd_align_body (uji hipotesis skala)"
+        type: boolean
+        default: false
       package:
         description: "Susun paket pasang skin (romfs/.../com/f/002). Aktifkan HANYA setelah preview terlihat benar."
         type: boolean
@@ -49,6 +53,7 @@ jobs:
       - name: Build
         run: |
           mkdir -p diag out
+          SKIP_ALIGN=$([ "${{ inputs.skip_align }}" = "true" ] && echo 1 || echo 0) \
           xvfb-run -a -s "-screen 0 1280x1024x24" blender --background --python build_skin.py 2>&1 | tee diag/build-log.txt
 
       - name: Static inspect (tanpa Blender)

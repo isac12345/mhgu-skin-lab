@@ -1,0 +1,60 @@
+[LAB] mmd: 椿_arm bones: 540
+[LAB] tpl: test/body_galbrena.arc mt bones: 254 tpl meshes: 4 ['Mesh_001_0x14d40022_LODx255_MatID:16_Group:0_DisplayMode:4_Type', 'Mesh_002_0x14d40022_LODx255_MatID:16_Group:0_DisplayMode:4_Type', 'Mesh_003_0x14d40022_LODx255_MatID:16_Group:0_DisplayMode:4_Type'] verts: 133956
+[LAB] template mesh bbox min (-0.7403 -0.1480 0.0000) max (0.7403 0.1480 0.8036) size (1.4805 0.2960 0.8036)
+[LAB] template b_1 head (-0.0111 -0.0298 0.2770) tail (-0.0111 -0.0297 0.1750)
+[LAB] template b_1 z - mesh min z = 0.2770 ; mesh height = 0.8036 ; ratio = 0.345 (manusia normal ~0.50-0.58)
+[LAB] template slot z: {1: 0.277, 2: 0.2085, 3: -0.2415, 4: -0.6947, 5: 0.2085, 6: -0.2415, 7: -0.6947, 8: 0.2736, 9: 0.2737, 10: 0.71, 11: 0.8058, 12: 0.6747, 13: 0.6747, 14: 0.6747, 15: 0.6747, 16: 0.6747, 17: 0.6747, 18: 0.6747, 19: 0.6747}
+[LAB] preview software ditulis: diag/soft_template_front.png
+[LAB] preview software ditulis: diag/soft_template_side.png
+[LAB] mmd_before_align mesh bbox min (-0.6396 -0.1660 0.0001) max (0.6396 0.4479 1.6336) size (1.2793 0.6139 1.6335)
+[LAB] mmd_before_align b_1 head (-0.0111 -0.0298 0.2770) tail (-0.0111 -0.0297 0.1750)
+[LAB] mmd_before_align b_1 z - mesh min z = 0.2770 ; mesh height = 1.6335 ; ratio = 0.170 (manusia normal ~0.50-0.58)
+[LAB] mmd_before_align slot z: {1: 0.277, 2: 0.2085, 3: -0.2415, 4: -0.6947, 5: 0.2085, 6: -0.2415, 7: -0.6947, 8: 0.2736, 9: 0.2737, 10: 0.71, 11: 0.8058, 12: 0.6747, 13: 0.6747, 14: 0.6747, 15: 0.6747, 16: 0.6747, 17: 0.6747, 18: 0.6747, 19: 0.6747}
+[LAB] align: ground bawaan 0.0878 -> ground tapak kaki -0.7033 (ankle MT z -0.6947)
+[LAB] mmd_align_body ok (ground tapak kaki)
+[LAB] mmd_migrate_bones ok
+[LAB] after_align mesh bbox min (-0.6557 -0.1934 -0.7033) max (0.6335 0.4253 0.9428) size (1.2891 0.6186 1.6461)
+[LAB] after_align b_1 head (-0.0111 -0.0298 0.2770) tail (-0.0111 -0.0297 0.1750)
+[LAB] after_align b_1 z - mesh min z = 0.9803 ; mesh height = 1.6461 ; ratio = 0.596 (manusia normal ~0.50-0.58)
+[LAB] after_align slot z: {1: 0.277, 2: 0.216, 3: -0.1787, 4: -0.5878, 5: 0.216, 6: -0.1787, 7: -0.5878, 8: 0.2843, 9: 0.4905, 10: 0.6698, 11: 0.7455, 12: 0.6314, 13: 0.6314, 14: 0.6314, 15: 0.6314, 16: 0.6314, 17: 0.6314, 18: 0.6314, 19: 0.6314}
+[LAB] align: ukuran mesh sebelum (1.2793 0.6139 1.6335) sesudah (1.2891 0.6186 1.6461) => skala terukur x/y/z = 1.0077 1.0077 1.0077 (bandingkan dengan 'MMD 缩放' di log)
+[LAB] tinggi mesh Camellya / tinggi mesh template Galbrena = 2.048 (sekitar 1.0 = skala cocok; <0.7 atau >1.4 = curiga)
+[LAB] preview software ditulis: diag/soft_after_align_front.png
+[LAB] preview software ditulis: diag/soft_after_align_side.png
+[LAB] bound: 椿_mesh parent: MT_Armature vgroups: 285 verts: 58399 dims: 1.289 0.619 1.646
+[LAB] scale: mesh.scale (1.00772, 1.00772, 1.00772) mesh world scale (1.00772, 1.00772, 1.00772) MT world scale (1.0, 1.0, 1.0)
+[LAB] after_bind mesh bbox min (-0.6557 -0.1934 -0.7033) max (0.6335 0.4253 0.9428) size (1.2891 0.6186 1.6461)
+[LAB] after_bind b_1 head (-0.0111 -0.0298 0.2770) tail (-0.0111 -0.0297 0.1750)
+[LAB] after_bind b_1 z - mesh min z = 0.9803 ; mesh height = 1.6461 ; ratio = 0.596 (manusia normal ~0.50-0.58)
+[LAB] after_bind slot z: {1: 0.277, 2: 0.216, 3: -0.1787, 4: -0.5878, 5: 0.216, 6: -0.1787, 7: -0.5878, 8: 0.2843, 9: 0.4905, 10: 0.6698, 11: 0.7455, 12: 0.6314, 13: 0.6314, 14: 0.6314, 15: 0.6314, 16: 0.6314, 17: 0.6314, 18: 0.6314, 19: 0.6314}
+[LAB] tinggi mesh Camellya / tinggi mesh template Galbrena = 2.048 (sekitar 1.0 = skala cocok; <0.7 atau >1.4 = curiga)
+[LAB] preview software ditulis: diag/soft_after_bind_front.png
+[LAB] preview software ditulis: diag/soft_after_bind_side.png
+[LAB] selected: ['椿_mesh']
+[LAB] render Workbench ditulis: /home/runner/work/mhgu-skin-lab/mhgu-skin-lab/diag/preview.png ada: True
+[LAB] render Workbench ditulis: /home/runner/work/mhgu-skin-lab/mhgu-skin-lab/diag/preview_side.png ada: True
+NOTE: 「椿_mesh」名字里没有 Mesh_NNN 序号 → 自动放进分件 0（第 1 槽，meshtype=0xEFFF）
+--- 导出校验 ---
+  顶点最大绝对值 1.64611 / 上限 1.0  (在 椿_mesh)
+  网格最低点(文件Y) +0.00000   (官方 500 个文件全部是 0.00000)
+  网格-骨架相对关系   算不出 (模板网格最低 None, 当前网格最低 None)
+[LAB] out: [('body.arc', 2148144), ('body.arc.mtbones.json', 73339)]
+--- 导出校验 ---
+  顶点最大绝对值 0.00000 / 上限 1.0
+  网格-骨架相对关系   算不出 (模板网格最低 None, 当前网格最低 None)
+[LAB] arm empty export: 1126736
+--- 导出校验 ---
+  顶点最大绝对值 0.00000 / 上限 1.0
+  网格-骨架相对关系   算不出 (模板网格最低 None, 当前网格最低 None)
+[LAB] helm empty export: 1118504
+--- 导出校验 ---
+  顶点最大绝对值 0.00000 / 上限 1.0
+  网格-骨架相对关系   算不出 (模板网格最低 -0.7910702841273233, 当前网格最低 None)
+[LAB] leg empty export: 1124576
+--- 导出校验 ---
+  顶点最大绝对值 0.00000 / 上限 1.0
+  网格-骨架相对关系   算不出 (模板网格最低 -0.7644581438642537, 当前网格最低 None)
+[LAB] wst empty export: 1120128
+[LAB] out: [('arm.arc', 1126736), ('arm.arc.mtbones.json', 34718), ('body.arc', 2148144), ('body.arc.mtbones.json', 73339), ('helm.arc', 1118504), ('helm.arc.mtbones.json', 34719), ('leg.arc', 1124576), ('leg.arc.mtbones.json', 34718), ('wst.arc', 1120128), ('wst.arc.mtbones.json', 34718)]
+[LAB] ROUNDTRIP out/body.arc meshes: 1 verts: [58402] bones: [254]
+[LAB] scale_report.json ditulis

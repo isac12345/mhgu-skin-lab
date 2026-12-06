@@ -1,0 +1,21 @@
+test/body_galbrena.arc
+  [player\mod\f\pl002\f_body002] bones=254 meshes=4 mats=3
+    dequant=97.35269  b_1 world_t(file)=(-13.5462, -18.4224, -16.2850)  /dequant=(-0.13915, -0.18923, -0.16728)
+    mesh 0: meshtype=0xEFFF verts=48000 stride=28 fvf=0x14D40022 faces_idx=64000 lod=25
+        bbox min=(-0.0371 -0.2627 -0.0130) max=(0.3154 -0.0240 0.3100) size=(0.3526 0.2387 0.3230)
+    mesh 1: meshtype=0xEFFF verts=48000 stride=28 fvf=0x14D40022 faces_idx=64000 lod=25
+        bbox min=(-0.5900 -0.2732 -0.0878) max=(0.8905 0.0105 0.7158) size=(1.4805 0.2837 0.8036)
+    mesh 2: meshtype=0xEFFF verts=36558 stride=28 fvf=0x14D40022 faces_idx=48744 lod=25
+        bbox min=(-0.5900 -0.2855 0.1850) max=(0.8905 0.0083 0.7142) size=(1.4805 0.2938 0.5292)
+    mesh 3: meshtype=0xEFFF verts=1398 stride=28 fvf=0x14D40022 faces_idx=1864 lod=25
+        bbox min=(0.0318 -0.1333 0.3084) max=(0.2465 -0.0594 0.5762) size=(0.2148 0.0739 0.2678)
+    visible(0xEFFF) bbox size=(1.4805 0.2960 0.8036)  height_z/dequant-b1_z: see above
+out/body.arc
+  [player\mod\f\pl002\f_body002] bones=254 meshes=1 mats=3
+    dequant=97.35269  b_1 world_t(file)=(-13.5462, -18.4224, -16.2850)  /dequant=(-0.13915, -0.18923, -0.16728)
+    mesh 0: meshtype=0xEFFF verts=58402 stride=28 fvf=0x14D40022 faces_idx=316143 lod=25
+        bbox min=(-0.5054 -0.3308 0.0000) max=(0.7837 0.2878 1.0000) size=(1.2891 0.6186 1.0000)
+    visible(0xEFFF) bbox size=(1.2891 0.6186 1.0000)  height_z/dequant-b1_z: see above
+out/arm.arc
+  [player\mod\f\pl002\f_arm002] bones=254 meshes=0 mats=3
+    dequant=97.35269  b_1 world_t(file)=(-13.5462, -18.4224, -16.2850)  /dequant=(-0.13915, -0.18923, -0.16728)

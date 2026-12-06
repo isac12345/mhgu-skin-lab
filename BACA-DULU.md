@@ -6,7 +6,7 @@ Repo ini publik supaya Claude bisa membacanya tanpa kredensial. Satu perintah:
 git clone --depth 1 https://github.com/isac12345/mhgu-skin-lab.git
 ```
 
-Lalu baca `HANDOFF.md` (riwayat lengkap) dan folder `diag-latest/` (bukti run
+Lalu baca `HANDOFF.md` (riwayat lengkap) dan folder `diag-lut-fix/` (bukti run
 terakhir). Tidak ada token atau kredensial di repo ini.
 
 ## Laporan singkat (6 Des 2026)
@@ -33,6 +33,10 @@ terakhir). Tidak ada token atau kredensial di repo ini.
   memegang 26.244 vertex (sebelumnya tulang 0/pinggul 25.580). Sisa masalah:
   LUT template masih memetakan byte 10 (kepala) ke record 12 (lengan kanan)
   dan byte 13 ke record 255. Perbaikan LUT ada di v6 (`bone_lut.py`).
+- Run `47600785098` (v6, LUT identitas + paket): sukses 2m12s. LUT 0..18
+  identitas; byte 10 -> record 10 (head), byte 13 -> record 13 (siku kanan),
+  byte 18 -> record 18 (pergelangan kiri), tidak ada 255. Paket 5 arc sudah
+  terpasang, hash sama dengan artifact. Tes game pending.
 
 ## Hasil tes di game (6 Des 2026)
 
@@ -124,6 +128,35 @@ record 10 (head), byte 13 -> record 13 (siku kanan), byte 18 -> record 18
 keempat arc kosong, dan build gagal kalau LUT tidak identitas.
 
 Bukti analisa: `diag-weight-fold/bone-lut.txt`.
+
+## Hasil v6 (run 47600785098, sukses) - LUT identitas + paket
+
+`bone_lut.py` menulis LUT identitas setelah export. Log kunci:
+
+```text
+[LAB] lut: body.arc 1 MOD -> identitas
+[LAB] ROUNDTRIP out/body.arc meshes: 1 verts: [58402] bones: [254]
+```
+
+Paket `skin-package` (5 arc) sudah diunduh dan diperiksa:
+
+```text
+body.arc sha256 f35a7263686090c578e6b877c7f2c2b718e81da042fd6f8bda64bd5d49989e84
+hash skin-out == skin-package
+check_arc: True
+LUT[0:20] = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+byte 10 -> record 10 (head): 26.280 vertex, z -0,107 .. +0,855
+byte 13 -> record 13 (siku kanan): 1.924 vertex
+byte 18 -> record 18 (pergelangan kiri): 2.962 vertex
+tidak ada record 255
+```
+
+Sudah dipasang ke
+`/sdcard/MHGU/mods/skin-loader-skins/.../skins/Camellya (WuWa)/`; hash kelima
+arc sama dengan paket. Tinggal tes di game: mata/mulut/rambut, jalan, dan
+serang.
+
+Bukti: `diag-lut-fix/` (log, preview, `lut-check.txt`).
 
 ## Hasil v4 (run 47598348233, sukses) - mesh utuh di file
 
@@ -247,4 +280,5 @@ tanpa menskalakan; atau skala dikembalikan setelah align.
 - `diag-align-ground/` - bukti run v3 (skala benar, kena clamp +-1,0).
 - `diag-offset-fix/` - bukti run v4 (mesh utuh, siap dipaket).
 - `diag-weight-fold/` - bukti run v5 (bobot dilipat, LUT belum diperbaiki).
+- `diag-lut-fix/` - bukti run v6 (LUT identitas, paket, siap tes game).
 - `diag-ingame/` - screenshot tes di game + analisa bobot tulang.

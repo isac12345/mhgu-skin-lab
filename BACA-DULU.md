@@ -196,6 +196,20 @@ sepenuhnya, buka lagi, lihat karakter.
 - Kalau masih hilang: LUT identitas yang salah. Jangan tebak mapping baru;
   serahkan bukti ke Claude.
 
+## Hasil tes v7 (6 Des 2026 13:41) - muncul, tetapi T-pose
+
+Tes LUT in-place sudah dites user. Karakter **MUNCUL**, tetapi **T-pose**:
+kedua lengan lurus horizontal, animasi tidak mengenai tulang. Bukti gambar
+di `diag-v7-tpose/` (screenshot Character Select + crop wajah, tangan,
+pinggang, kaki, plus pembanding v4).
+
+Kesimpulan sementara:
+
+- Tail 255 wajib untuk visibility (v6 tail 0 + rebuild = hilang).
+- Core LUT identity (0..18) merusak mapping animasi -> T-pose.
+- v4 (LUT template) beranimasi normal, tetapi kepala/rambut/kaki salah.
+- Hipotesis dan analisa lengkap: `diag-v7-tpose/README.txt`.
+
 Bukti v6: `diag-lut-fix/` (log, preview, `lut-check.txt`).
 
 ## Hasil v4 (run 47598348233, sukses) - mesh utuh di file
@@ -322,4 +336,5 @@ tanpa menskalakan; atau skala dikembalikan setelah align.
 - `diag-weight-fold/` - bukti run v5 (bobot dilipat, LUT belum diperbaiki).
 - `diag-lut-fix/` - bukti run v6 (LUT identitas, paket, siap tes game).
 - `diag-lut-inplace/` - isolasi v6: LUT identitas tanpa rebuild container.
+- `diag-v7-tpose/` - hasil tes v7: karakter muncul tapi T-pose + crop detail.
 - `diag-ingame/` - screenshot tes di game + analisa bobot tulang.

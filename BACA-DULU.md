@@ -25,6 +25,47 @@ terakhir). Tidak ada token atau kredensial di repo ini.
   Camellya penuh.
 - Bukti: `diag-latest/` (v1), `diag-skip-align/` (v2), `diag-align-ground/`
   (v3), `diag-offset-fix/` (v4).
+- Tes di game (6 Des 2026): skin **tampil**, tetapi ada bug bobot tulang.
+  Mata tampak tertutup, ada bar aneh di mulut, satu untaian rambut mengambang
+  di dekat pinggul, kaki jinjit. Detail + screenshot di `diag-ingame/`.
+
+## Hasil tes di game (6 Des 2026)
+
+Karakter sekarang terlihat di game: layar pilih karakter, menu item box, dan
+desa. Bukti: `diag-ingame/` (3 screenshot + 3 crop detail).
+
+Bug yang terlihat:
+
+1. Mata tampak tertutup di game, padahal di render CI (`preview.png`) terbuka.
+2. Ada bar coklat muda menonjol dari mulut ke dagu
+   (`detail-face-charselect.png`, `detail-face-itembox.png`).
+3. Satu untaian rambut merah panjang terlepas dari kepala dan mengambang di
+   dekat pinggul (`detail-face-itembox.png`, sisi kanan).
+4. Kaki jinjit: ujung kaki menyentuh tanah, tumit terangkat
+   (`detail-feet-charselect.png`).
+5. Pose kaku; rata-rata hanya 1,15 tulang memengaruhi tiap vertex.
+
+Analisa statis `body.arc` yang terpasang (`diag-ingame/bone-weights.txt`):
+
+- 58.402 vertex hanya memakai **19 tulang** dari 254.
+- 25.580 vertex (44%) memakai tulang 0 (b_1/pinggul), rentang z -0.107..+0.855
+  (dari pinggul sampai atas kepala). Jadi rambut/bagian kepala ikut pinggul.
+- 1.924 vertex memakai LUT 13 yang memetakan ke **tulang 255**, padahal arc
+  hanya punya tulang 0..253. Indeks tidak valid.
+- Vertex kepala (z 0.62..0.86) terbagi: 11.626 ke tulang 0 (pinggul) dan 10.088
+  ke tulang 12 (kepala).
+
+Dugaan (belum dibuktikan): binder membuang bobot MMD yang tidak punya pasangan
+nama, lalu menaruh vertex itu ke b_1 (pinggul). Itu menjelaskan rambut
+mengambang, mata/mulut aneh, dan kaki jinjit. Indeks 255 adalah bug terpisah.
+
+Belum dicek: apakah karakter bergerak normal saat jalan/attack. Screenshot
+statis tidak bisa menunjukkan itu; user perlu tes gerak.
+
+Arah perbaikan untuk Claude: perbaiki pemetaan bobot (jangan dump ke b_1;
+petakan rambut/kepala/kaki ke tulang yang benar, atau transfer bobot dari mesh
+template), perbaiki LUT 13, tambah blending. Skala dan offset v4 sudah benar,
+jangan diubah.
 
 ## Hasil v4 (run 47598348233, sukses) - mesh utuh di file
 
@@ -146,3 +187,4 @@ tanpa menskalakan; atau skala dikembalikan setelah align.
 - `diag-skip-align/` - bukti run v2 (skip_align gagal di migrate).
 - `diag-align-ground/` - bukti run v3 (skala benar, kena clamp +-1,0).
 - `diag-offset-fix/` - bukti run v4 (mesh utuh, siap dipaket).
+- `diag-ingame/` - screenshot tes di game + analisa bobot tulang.

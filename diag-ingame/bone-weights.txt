@@ -1,0 +1,57 @@
+Analisa bobot tulang body.arc hasil build v4 (run 47598348233)
+Sumber: arc yang terpasang di HP, sama dengan artifact skin-package.
+
+Jumlah tulang di arc: 254
+
+LUT (indeks tulang di vertex) -> nomor tulang:
+  LUT  0 -> tulang   0
+  LUT  1 -> tulang   7
+  LUT  2 -> tulang   8
+  LUT  3 -> tulang   9
+  LUT  4 -> tulang  10
+  LUT  5 -> tulang  15
+  LUT  6 -> tulang  16
+  LUT  7 -> tulang  17
+  LUT  8 -> tulang  18
+  LUT  9 -> tulang  11
+  LUT 10 -> tulang  12
+  LUT 11 -> tulang  13
+  LUT 12 -> tulang  14
+  LUT 13 -> tulang 255
+  LUT 14 -> tulang   4
+  LUT 15 -> tulang   5
+  LUT 16 -> tulang   6
+  LUT 17 -> tulang   1
+  LUT 18 -> tulang   2
+
+Mesh: 58402 vertex, hanya 19 tulang dipakai (dari 254)
+
+Vertex per tulang (z = tinggi di file, -0.79 tapak .. +0.85 kepala):
+  LUT  0 -> tulang   0:  25580 vertex  z -0.107..+0.855
+  LUT 10 -> tulang  12:  10124 vertex  z +0.621..+0.835
+  LUT  8 -> tulang  18:   6406 vertex  z +0.320..+0.621
+  LUT  7 -> tulang  17:   2975 vertex  z +0.190..+0.445
+  LUT 18 -> tulang   2:   2962 vertex  z +0.504..+0.570
+  LUT 14 -> tulang   4:   2941 vertex  z +0.504..+0.570
+  LUT 13 -> tulang 255:   1924 vertex  z +0.505..+0.576  <-- TIDAK ADA (di luar 0..253)
+  LUT  3 -> tulang   9:   1705 vertex  z -0.791..-0.606
+  LUT  6 -> tulang  16:   1665 vertex  z -0.791..-0.606
+  LUT 16 -> tulang   6:   1644 vertex  z +0.474..+0.581
+  LUT 17 -> tulang   1:   1377 vertex  z +0.519..+0.576
+  LUT 12 -> tulang  14:   1304 vertex  z +0.474..+0.581
+  LUT 11 -> tulang  13:   1212 vertex  z +0.467..+0.616
+  LUT 15 -> tulang   5:   1203 vertex  z +0.467..+0.616
+  LUT  2 -> tulang   8:   1078 vertex  z -0.716..-0.197
+  LUT  1 -> tulang   7:    926 vertex  z -0.301..+0.205
+  LUT  9 -> tulang  11:    850 vertex  z +0.568..+0.673
+  LUT  5 -> tulang  15:    683 vertex  z -0.716..-0.197
+  LUT  4 -> tulang  10:    545 vertex  z -0.301..+0.205
+
+Jumlah pengaruh tulang per vertex:
+  1 tulang: 50374 vertex (86.3%)
+  2 tulang: 7354 vertex (12.6%)
+  3 tulang: 674 vertex (1.2%)
+
+Catatan: LUT 0 -> tulang 0 (b_1/pinggul) dipakai 25.580 vertex (44%),
+dengan rentang z -0.107..+0.855. Artinya vertex sampai setinggi kepala
+ikut tulang pinggul, bukan tulang kepala.

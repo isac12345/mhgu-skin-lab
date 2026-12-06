@@ -143,7 +143,8 @@ def main():
 
     os.makedirs("out", exist_ok=True)
     bpy.ops.mt_framework.export_mod(filepath=os.path.abspath("out/body.arc"), embed_atlas=textured)
-    log("lut: body.arc", bone_lut.fix_arc("out/body.arc"), "MOD -> identitas")
+    if os.environ.get("IDENTITY_LUT") == "1":  # JANGAN dipakai: bikin T-pose di game
+        log("lut: body.arc", bone_lut.fix_arc("out/body.arc"), "MOD -> identitas")
     log("out:", [(f, os.path.getsize(os.path.join("out", f))) for f in os.listdir("out")])
 
     # Empty arcs for the remaining slots so vanilla armor pieces do not show.
@@ -160,7 +161,8 @@ def main():
             bpy.data.objects.remove(o, do_unlink=True)
         deselect()
         bpy.ops.mt_framework.export_mod(filepath=os.path.abspath("out/%s.arc" % part))
-        bone_lut.fix_arc("out/%s.arc" % part)
+        if os.environ.get("IDENTITY_LUT") == "1":
+            bone_lut.fix_arc("out/%s.arc" % part)
         log(part, "empty export:", os.path.getsize("out/%s.arc" % part))
 
     log("out:", [(f, os.path.getsize(os.path.join("out", f))) for f in sorted(os.listdir("out"))])

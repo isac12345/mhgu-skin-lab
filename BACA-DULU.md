@@ -9,6 +9,24 @@ git clone --depth 1 https://github.com/isac12345/mhgu-skin-lab.git
 Lalu baca `HANDOFF.md` (riwayat lengkap) dan folder `diag-latest/` (bukti run
 terakhir). Tidak ada token atau kredensial di repo ini.
 
+## Laporan singkat (6 Des 2026)
+
+- Run `47563995770` (diagnostik v1): mesh 1,6335 -> 0,3178 setelah
+  `mmd_align_body` (skala 0,1945). Export dan round-trip benar. Slot `0xEFFF`
+  benar. Masalahnya hanya skala.
+- Run `47597062460` (`skip_align=true`): tinggi mesh tetap 1,6335, tetapi
+  `mmd_migrate_bones` berhenti dengan error selisih hip 0,6964. Tidak ada bind,
+  tidak ada export, tidak ada preview baru. Job tetap hijau karena
+  `blender | tee` memakai exit code `tee`.
+- Kesimpulan: model MMD sudah seukuran skeleton sebelum align (hip MMD 0,9729
+  vs jarak hip-di-atas-kaki template 0,9717). Skala 0,1945 dari
+  `mmd_align_body` yang salah.
+- Langkah berikut: ubah align supaya hanya translasi/rotasi tanpa skala (atau
+  kembalikan skala setelah align), lalu jalankan normal. Jangan ulangi
+  `skip_align` polos. Tambahkan `set -o pipefail` agar kegagalan Blender
+  terlihat.
+- Bukti: `diag-latest/` (v1) dan `diag-skip-align/` (v2).
+
 ## Status terakhir (run 47563995770, sukses)
 
 - Model Camellya ada, tekstur benar, export benar (round-trip: 1 mesh, 58.402

@@ -16,22 +16,55 @@ terakhir). Tidak ada token atau kredensial di repo ini.
   benar. Masalahnya hanya skala.
 - Run `47597062460` (`skip_align=true`): tinggi mesh tetap 1,6335, tetapi
   `mmd_migrate_bones` berhenti dengan error selisih hip 0,6964. Tidak ada bind,
-  tidak ada export. Job tetap hijau karena `blender | tee` memakai exit code
-  `tee`.
-- Run `47597746016` (v3, align ground tapak kaki): **skala sudah benar**.
-  `measured_align_scale_xyz` = 1,0077, mesh after_bind 1,6461 tinggi, rasio
-  `b_1` 0,596, `mmd_migrate_bones` lolos, export dan round-trip OK, preview
-  Workbench menampilkan Camellya penuh bertekstur.
-- Sisa masalah: exporter membatasi vertex ke +-1,0 (int16). Mesh setinggi
-  1,6461 terpotong mulai z 1,0. `out/body.arc` bbox z = 0..1,0. Jadi bagian
-  atas tubuh hilang di file.
-- Langkah berikut (Claude): atasi clamp +-1,0. Pilihan: pecah mesh penuh ke
-  slot body/leg/arm/helm/wst seperti karakter resmi, atau perbaiki penanganan
-  koordinat exporter. Setelah preview benar, baru `package=true`.
+  tidak ada export.
+- Run `47597746016` (v3, align ground tapak kaki): skala benar (1,0077), tetapi
+  offset sementara bocor ke export sehingga vertex ter-clamp di +-1,0.
+- Run `47598348233` (v4, offset disalin sebelum ditimpa): **semua benar**.
+  Offset kembali 0,0878, `顶点最大绝对值` 0,85502 (tanpa peringatan clamp),
+  bbox `out/body.arc` z = -0,7911 .. 0,8550 (tinggi 1,6461, utuh), preview
+  Camellya penuh.
 - Bukti: `diag-latest/` (v1), `diag-skip-align/` (v2), `diag-align-ground/`
-  (v3).
+  (v3), `diag-offset-fix/` (v4).
 
-## Hasil v3 (run 47597746016, sukses) - skala sudah benar
+## Hasil v4 (run 47598348233, sukses) - mesh utuh di file
+
+```text
+[LAB] align: ground bawaan 0.0878 -> ground tapak kaki -0.7033 (ankle MT z -0.6947)
+[LAB] align: center offset dipulihkan z=0.0878 (harus 0.0878)
+[LAB] align: skala terukur x/y/z = 1.0077 1.0077 1.0077
+[LAB] bound: 椿_mesh parent: MT_Armature vgroups: 285 verts: 58399 dims: 1.289 0.619 1.646
+[LAB] ROUNDTRIP out/body.arc meshes: 1 verts: [58402] bones: [254]
+  顶点最大绝对值 0.85502 / 上限 1.0  (在 椿_mesh)
+out/body.arc: bbox min=(-0.5054 -0.3308 -0.7911) max=(0.7837 0.2878 0.8550)
+              size=(1.2891 0.6186 1.6461)
+```
+
+Penyebab clamp v3: `mt.get(KEY)` mengembalikan tampilan langsung ke data
+properti, jadi variabel "nilai lama" ikut berubah saat `mt[KEY]` ditimpa. v4
+menyalin ke list biasa sebelum menimpa, plus cek keras: kalau offset tidak
+kembali ke 0,0878, build gagal (merah).
+
+## Paket skin (run 47598565741, `package=true`, sukses)
+
+Artifact `skin-package` berisi:
+
+```text
+skins/Camellya/romfs/nativeNX/arc/player/com/f/002/{body,arm,helm,leg,wst}.arc
+```
+
+`body.arc` di paket: `meshtype=0xEFFF verts=58402`, bbox z -0,7911 .. 0,8550
+(tinggi 1,6461). Sudah dipasang di HP ke
+`/sdcard/MHGU/mods/skin-loader-skins/.../skins/Camellya (WuWa)/`, hash kelima
+arc sama dengan paket. Tinggal tes di game.
+
+## Blocker v3 (sudah diperbaiki di v4): clamp +-1,0 saat export
+
+Dulu offset z sementara (-0,7033) tidak dipulihkan karena `mt.get(KEY)`
+mengembalikan referensi hidup. Akibatnya export memakai offset itu dan mesh
+tergeser keluar batas +-1,0. Bukan batas int16 dan bukan model kebesaran;
+tidak perlu memecah mesh atau mengecilkan global.
+
+## Hasil v3 (run 47597746016, sukses) - skala sudah benar, offset masih bocor
 
 Log kunci:
 
@@ -54,29 +87,11 @@ dengan `ankle MT z - 0.0086` (di run ini -0.7033), lalu nilai asli
 dikembalikan. Build gagal sekarang membuat job merah (`set -o pipefail` +
 `sys.exit(1)`).
 
-## Blocker v3: clamp +-1,0 saat export
-
-```text
-  顶点最大绝对值 1.64611 / 上限 1.0  (在 椿_mesh)
-  *** 注意: 顶点超出 ±1.0 (最大 1.6461, 在 椿_mesh) —— 超出部分会被 int16
-  钳位**压扁/截断**。把模型整体挪进 ±1.0 范围内再导出。
-```
-
-`out/body.arc` hasil inspect: `bbox min=(-0.5054 -0.3308 0.0000)
-max=(0.7837 0.2878 1.0000) size=(1.2891 0.6186 1.0000)`. Mesh asli 1,6461
-tinggi, jadi 0,646 bagian atas terpotong/flatten.
-
 Catatan: template `body.arc` Galbrena hanya 0,8036 tinggi karena itu mesh
 sebagian (badan), bukan seluruh tubuh. Rasio `height_vs_template = 2.048`
 karena itu menyesatkan; angka yang dipakai rasio `b_1` = 0,596.
 
-Yang belum dicoba: pecah mesh ke beberapa slot (`Mesh_NNN` -> body/leg/arm/
-helm/wst), atau skala turun global agar seluruh tubuh masuk +-1,0. Pilihan
-kedua akan membuat karakter lebih kecil dari hunter, jadi kemungkinan besar
-salah. Karakter resmi memakai beberapa arc per bagian; exporter mendukung
-`Mesh_NNN` numbering (lihat log: "名字里没有 Mesh_NNN 序号").
-
-## Status terakhir (run 47563995770, sukses)
+## Riwayat v1 (run 47563995770, sukses)
 
 - Model Camellya ada, tekstur benar, export benar (round-trip: 1 mesh, 58.402
   vertex, 254 bone).
@@ -130,3 +145,4 @@ tanpa menskalakan; atau skala dikembalikan setelah align.
 - `diag-latest/` - bukti run v1 (align salah skala).
 - `diag-skip-align/` - bukti run v2 (skip_align gagal di migrate).
 - `diag-align-ground/` - bukti run v3 (skala benar, kena clamp +-1,0).
+- `diag-offset-fix/` - bukti run v4 (mesh utuh, siap dipaket).

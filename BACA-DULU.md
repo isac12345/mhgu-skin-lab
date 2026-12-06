@@ -28,6 +28,11 @@ terakhir). Tidak ada token atau kredensial di repo ini.
 - Tes di game (6 Des 2026): skin **tampil**, tetapi ada bug bobot tulang.
   Mata tampak tertutup, ada bar aneh di mulut, satu untaian rambut mengambang
   di dekat pinggul, kaki jinjit. Detail + screenshot di `diag-ingame/`.
+- Run `47599934149` (v5, lipat bobot): 285 grup, 266 dilipat ke tulang asli,
+  0 jatuh ke fallback. Hanya 19 tulang dipakai; grup kepala/rambut `b_11`
+  memegang 26.244 vertex (sebelumnya tulang 0/pinggul 25.580). Sisa masalah:
+  LUT template masih memetakan byte 10 (kepala) ke record 12 (lengan kanan)
+  dan byte 13 ke record 255. Perbaikan LUT ada di v6 (`bone_lut.py`).
 
 ## Hasil tes di game (6 Des 2026)
 
@@ -53,7 +58,7 @@ Analisa statis `body.arc` yang terpasang (`diag-ingame/bone-weights.txt`):
 - 1.924 vertex memakai LUT 13 yang memetakan ke **tulang 255**, padahal arc
   hanya punya tulang 0..253. Indeks tidak valid.
 - Vertex kepala (z 0.62..0.86) terbagi: 11.626 ke tulang 0 (pinggul) dan 10.088
-  ke tulang 12 (kepala).
+  ke tulang 12 (lengan kanan).
 
 Dugaan (belum dibuktikan): binder membuang bobot MMD yang tidak punya pasangan
 nama, lalu menaruh vertex itu ke b_1 (pinggul). Itu menjelaskan rambut
@@ -66,6 +71,59 @@ Arah perbaikan untuk Claude: perbaiki pemetaan bobot (jangan dump ke b_1;
 petakan rambut/kepala/kaki ke tulang yang benar, atau transfer bobot dari mesh
 template), perbaiki LUT 13, tambah blending. Skala dan offset v4 sudah benar,
 jangan diubah.
+
+## Hasil v5 (run 47599934149, sukses) - bobot dilipat ke tulang asli
+
+Perbaikan Claude: `weight_fold.py` melipat 266 vertex group tulang migrasi ke
+tulang asli terdekat di rantai induk, lalu normalisasi maksimal 4 pengaruh.
+
+```text
+[LAB] fold: 285 grup, 266 dilipat ke tulang asli, 0 jatuh ke fallback b_1
+[LAB] fold: tulang dipakai setelah lipat = 19 ; vertex tanpa bobot (-> fallback) = 0
+[LAB] fold: 10 tulang dominan: [('b_11', 26244), ('b_8', 10537), ('b_9', 5208),
+  ('b_15', 2740), ('b_19', 2739), ('b_14', 1488), ('b_4', 1479), ('b_7', 1472),
+  ('b_17', 1206), ('b_13', 889)]
+```
+
+`scale_report.json`: `weight_fold.unresolved = []`, `empty_vertices = 0`.
+Skala dan offset v4 tidak berubah (`center offset dipulihkan z=0.0878`,
+bbox `out/body.arc` tetap z -0,7911 .. 0,8550).
+
+Analisa statis `skin-out/body.arc` v5:
+
+- Tulang 0 (pelvis) turun dari 25.580 vertex menjadi **641** vertex (z 0,008 ..
+  0,261). Tidak ada lagi kepala/rambut di pinggul.
+- Grup terbesar sekarang LUT 10 (byte 10, `b_11`) dengan 26.280 vertex,
+  z -0,107 .. 0,855 (pinggul sampai atas kepala). Ini grup kepala + rambut
+  panjang Camellya.
+- LUT 13 -> record 255 masih ada (1.924 vertex, z 0,505 .. 0,576). Ini bukan
+  dari fold; LUT template yang tidak pernah ditulis ulang exporter.
+- Pengaruh per vertex: 1 tulang 50.263, 2 tulang 7.465, 3 tulang 674.
+
+Bukti: `diag-weight-fold/` (log, preview, scale report).
+
+## LUT tulang (ditemukan di v5, diperbaiki di v6)
+
+Exporter menulis nomor record tulang (0-based) ke byte vertex. LUT template
+Galbrena memetakan byte itu ke record lain:
+
+```text
+byte 10 (b_11, head)   -> LUT 10 -> record 12 (lengan kanan)
+byte 13 (b_14, siku)   -> LUT 13 -> record 255 (invalid)
+byte 18 (b_19, tangan) -> LUT 18 -> record 2 (lutut kanan)
+```
+
+Jadi v5 sudah benar melipat bobot ke `b_11` (head), tetapi LUT masih
+mengarahkannya ke lengan kanan. Tanpa perbaikan LUT, tes game v5 tidak akan
+menunjukkan hasil fold yang sebenarnya.
+
+v6 menambahkan `bone_lut.py`: setelah export, LUT di `out/*.arc` ditulis
+identitas (`LUT[i] = i`, 0 untuk i >= jumlah tulang). Dengan begitu byte 10 ->
+record 10 (head), byte 13 -> record 13 (siku kanan), byte 18 -> record 18
+(tangan kiri). `build_skin.py` memanggil `bone_lut.fix_arc` untuk body dan
+keempat arc kosong, dan build gagal kalau LUT tidak identitas.
+
+Bukti analisa: `diag-weight-fold/bone-lut.txt`.
 
 ## Hasil v4 (run 47598348233, sukses) - mesh utuh di file
 
@@ -179,6 +237,7 @@ tanpa menskalakan; atau skala dikembalikan setelah align.
 
 - `HANDOFF.md` - catatan lengkap pipeline dan temuan.
 - `build_skin.py` - skrip build Blender headless.
+- `bone_lut.py` - penulis LUT tulang identitas (v6).
 - `lab_diag.py` - diagnostik (render, skala, round-trip).
 - `tools/inspect_arc.py` - pembaca arc tanpa Blender.
 - `.github/workflows/build-skin.yml` - CI (xvfb, artifact `diag` + `skin-out`).
@@ -187,4 +246,5 @@ tanpa menskalakan; atau skala dikembalikan setelah align.
 - `diag-skip-align/` - bukti run v2 (skip_align gagal di migrate).
 - `diag-align-ground/` - bukti run v3 (skala benar, kena clamp +-1,0).
 - `diag-offset-fix/` - bukti run v4 (mesh utuh, siap dipaket).
+- `diag-weight-fold/` - bukti run v5 (bobot dilipat, LUT belum diperbaiki).
 - `diag-ingame/` - screenshot tes di game + analisa bobot tulang.

@@ -1,0 +1,42 @@
+Analisa LUT tulang body.arc v5 (run 47599934149)
+
+LUT 256 byte di arc memetakan byte tulang di vertex ke record tulang.
+Template Galbrena (test/body_galbrena.arc) punya LUT:
+
+  LUT  0 ->   0    LUT  1 ->   7    LUT  2 ->   8    LUT  3 ->   9
+  LUT  4 ->  10    LUT  5 ->  15    LUT  6 ->  16    LUT  7 ->  17
+  LUT  8 ->  18    LUT  9 ->  11    LUT 10 ->  12    LUT 11 ->  13
+  LUT 12 ->  14    LUT 13 -> 255    LUT 14 ->   4    LUT 15 ->   5
+  LUT 16 ->   6    LUT 17 ->   1    LUT 18 ->   2
+
+Slot tubuh (mt_body_bones, record 0..18):
+
+  record  0 = pelvis          record  1 = paha kanan
+  record  2 = lutut kanan     record  3 = kaki kanan
+  record  4 = paha kiri       record  5 = lutut kiri
+  record  6 = kaki kiri       record  7 = spine
+  record  8 = chest           record  9 = neck
+  record 10 = head            record 11 = bahu kanan
+  record 12 = lengan kanan    record 13 = siku kanan
+  record 14 = pergelangan kanan
+  record 15 = bahu kiri       record 16 = lengan kiri
+  record 17 = siku kiri       record 18 = pergelangan kiri
+
+Exporter menulis nomor record (0-based) ke byte vertex, tetapi LUT template
+masih memetakan byte itu. Contoh:
+
+  grup b_11 (kepala) -> byte 10 -> LUT 10 -> record 12 (lengan kanan).
+  grup b_14 (siku kanan) -> byte 13 -> LUT 13 -> record 255 (tidak ada).
+
+Jadi tanpa perbaikan, rambut dan kepala ikut lengan kanan, dan 1.924 vertex
+siku kanan menunjuk tulang invalid (arc hanya punya record 0..253).
+
+Perbaikan v6: tulis LUT identitas (LUT[i] = i) di out/*.arc setelah export.
+Dengan LUT identitas:
+
+  byte 10 -> record 10 (head)
+  byte 13 -> record 13 (siku kanan)
+  byte 18 -> record 18 (pergelangan kiri)
+  byte 0  -> record 0  (pelvis)
+
+Skala dan offset v4 tidak diubah.

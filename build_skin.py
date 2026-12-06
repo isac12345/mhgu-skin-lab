@@ -74,7 +74,8 @@ def main():
             ankle_z = sum((mt.matrix_world @ slots[s].head_local).z for s in (4, 7)) / 2
             true_ground = ankle_z - 0.0086
             off = get_object_center_offset(mt, bpy.context.scene)
-            old = mt.get(CENTER_OFFSET_OBJ_KEY)
+            _old = mt.get(CENTER_OFFSET_OBJ_KEY)
+            old = None if _old is None else [float(v) for v in _old]  # salin SEBELUM ditimpa
             log("align: ground bawaan %.4f -> ground tapak kaki %.4f (ankle MT z %.4f)"
                 % (off.z, true_ground, ankle_z))
             mt[CENTER_OFFSET_OBJ_KEY] = [off.x, off.y, true_ground]
@@ -85,6 +86,10 @@ def main():
                     del mt[CENTER_OFFSET_OBJ_KEY]
                 else:
                     mt[CENTER_OFFSET_OBJ_KEY] = [float(v) for v in old]
+            back = get_object_center_offset(mt, bpy.context.scene)
+            log("align: center offset dipulihkan z=%.4f (harus %.4f)" % (back.z, off.z))
+            if abs(back.z - off.z) > 1e-6:
+                raise RuntimeError("center offset gagal dipulihkan: %.6f != %.6f" % (back.z, off.z))
             log(op, "ok (ground tapak kaki)")
             continue
         getattr(bpy.ops.mt_framework, op)()

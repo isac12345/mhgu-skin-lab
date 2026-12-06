@@ -11,6 +11,10 @@ on:
         description: "Susun paket pasang skin (romfs/.../com/f/002). Aktifkan HANYA setelah preview terlihat benar."
         type: boolean
         default: false
+      alpha_value:
+        description: "Nilai tetap peta +A (0-255, atau off)"
+        type: string
+        default: "255"
 
 jobs:
   build:
@@ -51,6 +55,8 @@ jobs:
           unzip -q -O UTF-8 model.zip -d model
 
       - name: Build
+        env:
+          ALPHA_VALUE: ${{ inputs.alpha_value || '255' }}
         run: |
           set -o pipefail
           mkdir -p diag out

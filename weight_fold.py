@@ -1,7 +1,17 @@
-"""Lipat bobot vertex group tulang hasil migrasi ke tulang asli (254) terdekat."""
+"""Lipat bobot vertex group tulang hasil migrasi ke tulang asli (254) terdekat.
+
+Latar belakang: mmd_bind_body memindahkan bobot ke tulang migrasi (Bow_*, Bip001_*, ...).
+Exporter hanya menulis tulang asli, jadi bobot tulang migrasi dibuang dan vertex-nya
+jatuh ke b_1 (pinggul) atau ke indeks tulang >= 254 (tidak valid di game).
+Bagian murni (resolve_targets, fold_vertex) tidak butuh Blender dan bisa diuji sendiri.
+"""
 
 
 def resolve_targets(group_names, parent_of, orig, fallback):
+    """nama grup -> (tujuan, daftar_tak_terselesaikan).
+
+    Tujuan = nama tulang asli terdekat di rantai induk (atau fallback jika tidak ada).
+    """
     out = {}
     unresolved = []
     for name in group_names:
@@ -22,6 +32,7 @@ def resolve_targets(group_names, parent_of, orig, fallback):
 
 
 def fold_vertex(influences, targets, max_inf=4):
+    """[(grup, bobot)] -> [(tulang asli, bobot ternormalisasi)], maksimal max_inf."""
     sums = {}
     for g, w in influences:
         if w > 0:
@@ -33,6 +44,7 @@ def fold_vertex(influences, targets, max_inf=4):
 
 
 def fold_mesh(obj, mt, orig, fallback, log=print, report=None):
+    """Terapkan ke mesh Blender: ganti semua vertex group dengan grup tulang asli saja."""
     parent_of = {b.name: (b.parent.name if b.parent else None) for b in mt.data.bones}
     names = {g.index: g.name for g in obj.vertex_groups}
     targets, unresolved = resolve_targets(names.values(), parent_of, orig, fallback)
@@ -41,7 +53,11 @@ def fold_mesh(obj, mt, orig, fallback, log=print, report=None):
         % (len(names), len(moved), len(unresolved), fallback))
     new = []
     empty = 0
+    counts = {}
     for v in obj.data.vertices:
+        for g in v.groups:
+            if g.weight > 0:
+                counts[names[g.group]] = counts.get(names[g.group], 0) + 1
         res = fold_vertex([(names[g.group], g.weight) for g in v.groups], targets)
         if not res:
             empty += 1
@@ -63,5 +79,7 @@ def fold_mesh(obj, mt, orig, fallback, log=print, report=None):
     if report is not None:
         report["weight_fold"] = {"groups_before": len(names), "groups_after": len(groups),
                                  "folded": len(moved), "unresolved": unresolved[:30],
-                                 "empty_vertices": empty, "top10_dominant": top10}
+                                 "empty_vertices": empty, "top10_dominant": top10,
+                                 "groups": sorted(([n, targets[n], counts.get(n, 0)] for n in targets),
+                                                  key=lambda x: -x[2])}
     return len(groups)

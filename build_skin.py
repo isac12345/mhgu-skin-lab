@@ -145,6 +145,10 @@ def main():
     bpy.ops.mt_framework.export_mod(filepath=os.path.abspath("out/body.arc"), embed_atlas=textured)
     if os.environ.get("IDENTITY_LUT") == "1":  # JANGAN dipakai: bikin T-pose di game
         log("lut: body.arc", bone_lut.fix_arc("out/body.arc"), "MOD -> identitas")
+    _alpha = os.environ.get("ALPHA_VALUE", "255")
+    if _alpha != "off":
+        import alpha_fix
+        log("alpha_fix: entri diubah =", alpha_fix.patch_arc("out/body.arc", int(_alpha), log=log))
     log("out:", [(f, os.path.getsize(os.path.join("out", f))) for f in os.listdir("out")])
 
     # Empty arcs for the remaining slots so vanilla armor pieces do not show.

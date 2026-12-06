@@ -50,6 +50,7 @@ def main():
     slot = tpl_meshes[0].name if tpl_meshes else "000_body"
     os.makedirs("diag", exist_ok=True)
     tpl_rec = D.measure("template", mt, tpl_meshes)
+    orig_names = {b.name for b in mt.data.bones}  # 254 tulang asli, sebelum migrasi
     tpl_bb = D.mesh_bbox(tpl_meshes)
     D.soft_preview("template", mt, tpl_meshes)
     for o in tpl_meshes:
@@ -115,6 +116,11 @@ def main():
     bound_rec = D.measure("after_bind", mt, [meshes[0]])
     D.compare_to_template(tpl_rec, bound_rec)
     D.soft_preview("after_bind", mt, [meshes[0]], tpl_bb)
+
+    # Lipat bobot tulang migrasi ke tulang asli terdekat (exporter hanya menulis 254 tulang asli)
+    import weight_fold as WF
+    from MT_Framework_Tools.MTframework_MMD_body import mt_body_bones
+    WF.fold_mesh(meshes[0], mt, orig_names, mt_body_bones(mt)[1].name, log=log, report=D.REPORT)
 
     deselect()
     meshes[0].select_set(True)

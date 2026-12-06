@@ -36,7 +36,8 @@ terakhir). Tidak ada token atau kredensial di repo ini.
 - Run `47600785098` (v6, LUT identitas + paket): sukses 2m12s. LUT 0..18
   identitas; byte 10 -> record 10 (head), byte 13 -> record 13 (siku kanan),
   byte 18 -> record 18 (pergelangan kiri), tidak ada 255. Paket 5 arc sudah
-  terpasang, hash sama dengan artifact. Tes game pending.
+  terpasang, hash sama dengan artifact. **Tes game 6 Des 2026: karakter
+  hilang sama sekali; v6 gagal.** Isolasi LUT vs rebuild ARC ada di bawah.
 
 ## Hasil tes di game (6 Des 2026)
 
@@ -153,10 +154,41 @@ tidak ada record 255
 
 Sudah dipasang ke
 `/sdcard/MHGU/mods/skin-loader-skins/.../skins/Camellya (WuWa)/`; hash kelima
-arc sama dengan paket. Tinggal tes di game: mata/mulut/rambut, jalan, dan
-serang.
+arc sama dengan paket.
 
-Bukti: `diag-lut-fix/` (log, preview, `lut-check.txt`).
+**Hasil tes game 6 Des 2026: GAGAL. Karakter tidak terlihat sama sekali**
+(bukan cuma cacat mata/rambut). v6 belum diterima.
+
+## Isolasi v6 (6 Des 2026) - LUT identitas tanpa rebuild ARC
+
+v5 dan v6 beda hanya di 256 byte LUT, tetapi v6 juga menulis ulang container
+ARC (offset bergeser 64 byte, MOD dikompres ulang). Dua kemungkinan:
+
+1. LUT identitas salah untuk game.
+2. Container ARC hasil `bone_lut.fix_arc` ditolak game.
+
+Tes berikut memisahkan keduanya. `body.arc` v4 (bobot asli, container asli)
+hanya LUT-nya diganti identitas, tanpa menggeser offset. MOD dikompres level 9
+(1.338.408 byte), lalu dipad 2 byte nol supaya csz tetap 1.338.410 dan offset
+entry lain tidak berubah. File tetap 2.190.200 byte; header dan tabel entry
+sama persis dengan v4; entri 0-4 dan 6 byte-identik; di luar 256 byte LUT,
+MOD sama dengan v4.
+
+```text
+body.arc md5 1b48e34bdbc66aced6ec7fa2785ff169
+size 2190200 (sama dengan v4)
+LUT[0:20] = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+```
+
+Sudah dipasang ke slot `Camellya (WuWa)` pada 6 Des 2026 10:20. Tes: tutup game
+sepenuhnya, buka lagi, lihat karakter.
+
+- Kalau karakter muncul: LUT identitas benar, biang masalah v6 adalah rebuild
+  container ARC. Pakai patch LUT in-place untuk build berikutnya.
+- Kalau masih hilang: LUT identitas yang salah. Jangan tebak mapping baru;
+  serahkan bukti ke Claude.
+
+Bukti v6: `diag-lut-fix/` (log, preview, `lut-check.txt`).
 
 ## Hasil v4 (run 47598348233, sukses) - mesh utuh di file
 
@@ -281,4 +313,5 @@ tanpa menskalakan; atau skala dikembalikan setelah align.
 - `diag-offset-fix/` - bukti run v4 (mesh utuh, siap dipaket).
 - `diag-weight-fold/` - bukti run v5 (bobot dilipat, LUT belum diperbaiki).
 - `diag-lut-fix/` - bukti run v6 (LUT identitas, paket, siap tes game).
+- `diag-lut-inplace/` - isolasi v6: LUT identitas tanpa rebuild container.
 - `diag-ingame/` - screenshot tes di game + analisa bobot tulang.

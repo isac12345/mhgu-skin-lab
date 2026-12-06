@@ -159,6 +159,11 @@ arc sama dengan paket.
 **Hasil tes game 6 Des 2026: GAGAL. Karakter tidak terlihat sama sekali**
 (bukan cuma cacat mata/rambut). v6 belum diterima.
 
+Catatan penting: template memakai **255** sebagai penanda "tidak ada tulang"
+(`LUT[13] = 255`, `LUT[255] = 255`). `bone_lut.fix_arc` v6 menulis **0** untuk
+i >= jumlah tulang, jadi `LUT[254] = LUT[255] = 0`. Ini bisa jadi penyebab v6
+gagal, di samping rebuild container. Tes isolasi di bawah memakai tail 255.
+
 ## Isolasi v6 (6 Des 2026) - LUT identitas tanpa rebuild ARC
 
 v5 dan v6 beda hanya di 256 byte LUT, tetapi v6 juga menulis ulang container
@@ -168,19 +173,22 @@ ARC (offset bergeser 64 byte, MOD dikompres ulang). Dua kemungkinan:
 2. Container ARC hasil `bone_lut.fix_arc` ditolak game.
 
 Tes berikut memisahkan keduanya. `body.arc` v4 (bobot asli, container asli)
-hanya LUT-nya diganti identitas, tanpa menggeser offset. MOD dikompres level 9
-(1.338.408 byte), lalu dipad 2 byte nol supaya csz tetap 1.338.410 dan offset
-entry lain tidak berubah. File tetap 2.190.200 byte; header dan tabel entry
-sama persis dengan v4; entri 0-4 dan 6 byte-identik; di luar 256 byte LUT,
-MOD sama dengan v4.
+hanya LUT-nya diganti: `LUT[i] = i` untuk i 0..253, `LUT[254] = 255`,
+`LUT[255] = 255`. Tail 255 ini mengikuti template (template memakai 255
+sebagai penanda "tidak ada tulang", bukan 0). MOD dikompres ulang level 9 dan
+kebetulan panjangnya **persis sama** dengan csz asli (1.338.410 byte), jadi
+tidak perlu padding dan offset entry lain tidak berubah. File tetap 2.190.200
+byte; header dan tabel entry sama persis dengan v4; entri 0-4 dan 6
+byte-identik; di luar 256 byte LUT, MOD sama dengan v4.
 
 ```text
-body.arc md5 1b48e34bdbc66aced6ec7fa2785ff169
+body.arc md5 446fd16327e025e81f1ad45ab59087a7
 size 2190200 (sama dengan v4)
-LUT[0:20] = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+LUT[0:254] = 0, 1, 2, ..., 253
+LUT[254] = 255 ; LUT[255] = 255
 ```
 
-Sudah dipasang ke slot `Camellya (WuWa)` pada 6 Des 2026 10:20. Tes: tutup game
+Sudah dipasang ke slot `Camellya (WuWa)` pada 6 Des 2026 10:23. Tes: tutup game
 sepenuhnya, buka lagi, lihat karakter.
 
 - Kalau karakter muncul: LUT identitas benar, biang masalah v6 adalah rebuild

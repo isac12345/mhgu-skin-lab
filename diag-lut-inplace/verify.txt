@@ -1,4 +1,4 @@
-Tes isolasi v6: LUT identitas tanpa rebuild container ARC
+Tes isolasi v6: LUT baru tanpa rebuild container ARC
 Tanggal: 6 Des 2026
 
 Sumber: ~/hasil4/skin-out/body.arc (v4, diketahui tampil di game)
@@ -6,30 +6,38 @@ Sumber: ~/hasil4/skin-out/body.arc (v4, diketahui tampil di game)
   md5  bc269051f0ebf536c3d4e276e81e19fb
   MOD entry 5: csz 1338410, offset 843952, body 2314382 byte
 
-Perubahan: hanya 256 byte LUT di MOD, LUT[i] = i untuk i < 254, sisanya 0.
-MOD dikompres ulang zlib level 9 -> 1338408 byte, lalu dipad 2 byte nol
-supaya csz dan offset entry lain tidak berubah.
+Perubahan: hanya 256 byte LUT di MOD.
+  LUT[i] = i untuk i 0..253
+  LUT[254] = 255
+  LUT[255] = 255
+Tail 255 mengikuti template (255 = "tidak ada tulang"), bukan 0 seperti v6.
+
+MOD dikompres ulang zlib level 9 -> 1338410 byte, persis sama dengan csz asli.
+Tidak ada padding; offset entry lain dan ukuran file tidak berubah.
 
 Hasil: ~/hasil7-inplace/skin-package/.../body.arc
   size 2190200 (sama)
-  md5  1b48e34bdbc66aced6ec7fa2785ff169
+  md5  446fd16327e025e81f1ad45ab59087a7
   header sama: True
   tabel entry (nama/hash/csz/flag/offset) sama: True
   entri 0-4 dan 6 byte-identik: True
-  MOD baru: 2314382 byte, LUT identitas: True
+  MOD baru: 2314382 byte
+  LUT[0..253] identitas: True
+  LUT[254] = 255 ; LUT[255] = 255
   di luar 256 byte LUT, MOD sama dengan v4: True
-  zlib.decompress(raw + 2 byte nol) berhasil: True
 
 Dipasang ke:
 /sdcard/MHGU/mods/skin-loader-skins/romfs/nativeNX/arc/skins/Camellya (WuWa)/romfs/nativeNX/arc/player/com/f/002/
 
 Hash terpasang:
   8d02ab21422568347870352784e7ffbb  arm.arc
-  1b48e34bdbc66aced6ec7fa2785ff169  body.arc
+  446fd16327e025e81f1ad45ab59087a7  body.arc
   6a2ae204ebe95643b2ae445daa716474  helm.arc
   594904570a28d9fa83fc93c43d027284  leg.arc
   2a035f8d01988ebff3842212c8137067  wst.arc
 
 Interpretasi:
-- Karakter muncul -> LUT identitas benar; masalah v6 ada di rebuild container.
-- Karakter tetap hilang -> LUT identitas salah untuk game; serahkan ke Claude.
+- Karakter muncul -> LUT dengan tail 255 benar; v6 gagal karena tail 0 dan/atau
+  rebuild container. Pakai patch LUT in-place untuk build berikutnya.
+- Karakter tetap hilang -> LUT identitas (0..253) salah untuk game; serahkan
+  bukti ke Claude, jangan tebak mapping baru.

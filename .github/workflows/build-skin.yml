@@ -52,6 +52,7 @@ jobs:
 
       - name: Build
         run: |
+          set -o pipefail
           mkdir -p diag out
           SKIP_ALIGN=$([ "${{ inputs.skip_align }}" = "true" ] && echo 1 || echo 0) \
           xvfb-run -a -s "-screen 0 1280x1024x24" blender --background --python build_skin.py 2>&1 | tee diag/build-log.txt

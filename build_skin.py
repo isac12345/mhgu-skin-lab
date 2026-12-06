@@ -67,6 +67,26 @@ def main():
         if op == "mmd_align_body" and skip_align:
             log("SKIP_ALIGN=1: mmd_align_body dilewati (tinggi mesh tetap)")
             continue
+        if op == "mmd_align_body" and os.environ.get("ALIGN_GROUND", "ankle") == "ankle":
+            from MT_Framework_Tools.MTframework_MHGU import CENTER_OFFSET_OBJ_KEY, get_object_center_offset
+            from MT_Framework_Tools.MTframework_MMD_body import mt_body_bones
+            slots = mt_body_bones(mt)
+            ankle_z = sum((mt.matrix_world @ slots[s].head_local).z for s in (4, 7)) / 2
+            true_ground = ankle_z - 0.0086
+            off = get_object_center_offset(mt, bpy.context.scene)
+            old = mt.get(CENTER_OFFSET_OBJ_KEY)
+            log("align: ground bawaan %.4f -> ground tapak kaki %.4f (ankle MT z %.4f)"
+                % (off.z, true_ground, ankle_z))
+            mt[CENTER_OFFSET_OBJ_KEY] = [off.x, off.y, true_ground]
+            try:
+                getattr(bpy.ops.mt_framework, op)()
+            finally:
+                if old is None:
+                    del mt[CENTER_OFFSET_OBJ_KEY]
+                else:
+                    mt[CENTER_OFFSET_OBJ_KEY] = [float(v) for v in old]
+            log(op, "ok (ground tapak kaki)")
+            continue
         getattr(bpy.ops.mt_framework, op)()
         log(op, "ok")
 
@@ -135,9 +155,13 @@ def main():
     D.roundtrip("out/body.arc")
 
 
+_failed = False
 try:
     main()
 except Exception:
     traceback.print_exc()
+    _failed = True
 finally:
     D.dump_report()
+if _failed:
+    sys.exit(1)

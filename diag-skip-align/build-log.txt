@@ -1,0 +1,1595 @@
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+INFO:root:****************************************
+INFO:root: mmd_tools.pmx module
+INFO:root:----------------------------------------
+INFO:root: Start to load model data form a pmx file
+INFO:root:            by the mmd_tools.pmx modlue.
+INFO:root:
+INFO:root:loading pmx header information...
+INFO:root:pmx format version: 2.000000
+INFO:root:----------------------------
+INFO:root:pmx header information
+INFO:root:----------------------------
+INFO:root:pmx version: 2.0
+INFO:root:encoding: <Encoding charset utf-16-le>
+INFO:root:number of uvs: 3
+INFO:root:vertex index size: 2 byte(s)
+INFO:root:texture index: 1 byte(s)
+INFO:root:material index: 1 byte(s)
+INFO:root:bone index: 2 byte(s)
+INFO:root:morph index: 1 byte(s)
+INFO:root:rigid index: 2 byte(s)
+INFO:root:----------------------------
+INFO:root:Model name: 椿
+INFO:root:Model name(english): New MMD Model
+INFO:root:Comment:椿
+
+请在借物表中注明：
+模型：鸣潮/白泽
+
+请详细阅读Readme后使用
+
+INFO:root:Comment(english):exported by mmd_tools
+INFO:root:
+INFO:root:------------------------------
+INFO:root:Load Vertices
+INFO:root:------------------------------
+INFO:root:----- Loaded 58399 vertices
+INFO:root:
+INFO:root:------------------------------
+INFO:root: Load Faces
+INFO:root:------------------------------
+INFO:root: Load 79036 faces
+INFO:root:
+INFO:root:------------------------------
+INFO:root: Load Textures
+INFO:root:------------------------------
+INFO:root:Texture 0: /home/runner/work/mhgu-skin-lab/mhgu-skin-lab/model/椿_更新/textures/T_R2T1ChunMd10011Face_D.png
+INFO:root:Texture 1: /home/runner/work/mhgu-skin-lab/mhgu-skin-lab/model/椿_更新/spa/toon_skin0.png
+INFO:root:Texture 2: /home/runner/work/mhgu-skin-lab/mhgu-skin-lab/model/椿_更新/spa/toon_no.png
+INFO:root:Texture 3: /home/runner/work/mhgu-skin-lab/mhgu-skin-lab/model/椿_更新/textures/face+.png
+INFO:root:Texture 4: /home/runner/work/mhgu-skin-lab/mhgu-skin-lab/model/椿_更新/textures/T_R2T1ChunMd10011Eye_D.png
+INFO:root:Texture 5: /home/runner/work/mhgu-skin-lab/mhgu-skin-lab/model/椿_更新/textures/eyehi.png
+INFO:root:Texture 6: /home/runner/work/mhgu-skin-lab/mhgu-skin-lab/model/椿_更新/textures/T_R2T1ChunMd10011Hair_D.png
+INFO:root:Texture 7: /home/runner/work/mhgu-skin-lab/mhgu-skin-lab/model/椿_更新/spa/toon_fog2.png
+INFO:root:Texture 8: /home/runner/work/mhgu-skin-lab/mhgu-skin-lab/model/椿_更新/textures/T_R2T1ChunMd10011Hair_Hi.png
+INFO:root:Texture 9: /home/runner/work/mhgu-skin-lab/mhgu-skin-lab/model/椿_更新/spa/spa_Mask.png
+INFO:root:Texture 10: /home/runner/work/mhgu-skin-lab/mhgu-skin-lab/model/椿_更新/textures/T_R2T1ChunMd10011Up_Cloth.png
+INFO:root:Texture 11: /home/runner/work/mhgu-skin-lab/mhgu-skin-lab/model/椿_更新/textures/T_R2T1ChunMd10011Up_D.png
+INFO:root:Texture 12: /home/runner/work/mhgu-skin-lab/mhgu-skin-lab/model/椿_更新/spa/spa_Light.png
+INFO:root:Texture 13: /home/runner/work/mhgu-skin-lab/mhgu-skin-lab/model/椿_更新/spa/spa_MM2.png
+INFO:root:Texture 14: /home/runner/work/mhgu-skin-lab/mhgu-skin-lab/model/椿_更新/textures/T_R2T1ChunMd10011Up_Metal.png
+INFO:root:Texture 15: /home/runner/work/mhgu-skin-lab/mhgu-skin-lab/model/椿_更新/textures/T_R2T1ChunMd10011Up_SKin.png
+INFO:root:Texture 16: /home/runner/work/mhgu-skin-lab/mhgu-skin-lab/model/椿_更新/textures/T_R2T1ChunMd10011Down_D.png
+INFO:root:Texture 17: /home/runner/work/mhgu-skin-lab/mhgu-skin-lab/model/椿_更新/spa/spa_skin.png
+INFO:root:Texture 18: /home/runner/work/mhgu-skin-lab/mhgu-skin-lab/model/椿_更新/textures/T_R2T1ChunMd10011Down_Skin.png
+INFO:root:Texture 19: /home/runner/work/mhgu-skin-lab/mhgu-skin-lab/model/椿_更新/textures/T_R2T1ChunMd10011Down_Metal.png
+INFO:root:Texture 20: /home/runner/work/mhgu-skin-lab/mhgu-skin-lab/model/椿_更新/textures/5xing.png
+INFO:root:Texture 21: /home/runner/work/mhgu-skin-lab/mhgu-skin-lab/model/椿_更新/textures/bqb.png
+INFO:root: ----- Loaded 22 textures
+INFO:root:
+INFO:root:------------------------------
+INFO:root: Load Materials
+INFO:root:------------------------------
+INFO:root:Material 0: Face_
+INFO:root:Material 1: Face_Mouthin
+INFO:root:Material 2: Face_Eyebrow
+INFO:root:Material 3: Face_Eyelash
+INFO:root:Material 4: Face_Eyewhite
+INFO:root:Material 5: Face+
+INFO:root:Material 6: Eye
+INFO:root:Material 7: Eye+
+INFO:root:Material 8: Hair_Back
+INFO:root:Material 9: Hair_Back+
+INFO:root:Material 10: Hair_Bangs
+INFO:root:Material 11: Hair_Bangs+
+INFO:root:Material 12: Up
+INFO:root:Material 13: Up_Flower
+INFO:root:Material 14: Up_BlackFlower
+INFO:root:Material 15: UP_Skirt
+INFO:root:Material 16: UP_Skirtin
+INFO:root:Material 17: UP_Ear
+INFO:root:Material 18: UP_HairTail
+INFO:root:Material 19: UP_HairPin
+INFO:root:Material 20: Up_Metal
+INFO:root:Material 21: UP_Skin
+INFO:root:Material 22: Down
+INFO:root:Material 23: Down_Shoe
+INFO:root:Material 24: Down_Sock
+INFO:root:Material 25: Down_Skin
+INFO:root:Material 26: Down_Metal
+INFO:root:Material 27: Down_Bow
+INFO:root:Material 28: Down_Glove
+INFO:root:Material 29: Star
+INFO:root:Material 30: 附加表情
+INFO:root:----- Loaded 31  materials.
+INFO:root:
+INFO:root:------------------------------
+INFO:root: Load Bones
+INFO:root:------------------------------
+INFO:root:Bone 0: 操作中心
+INFO:root:Bone 1: 全ての親
+INFO:root:Bone 2: センター
+INFO:root:Bone 3: センター2
+INFO:root:Bone 4: グルーブ
+INFO:root:Bone 5: グルーブ2
+INFO:root:Bone 6: 右足IK親
+INFO:root:Bone 7: 右足ＩＫ
+INFO:root:Bone 8: 右足ＩＫ先
+INFO:root:Bone 9: 右つま先ＩＫ
+INFO:root:Bone 10: 右つま先ＩＫ先
+INFO:root:Bone 11: 左足IK親
+INFO:root:Bone 12: 左足ＩＫ
+INFO:root:Bone 13: 左足ＩＫ先
+INFO:root:Bone 14: 左つま先ＩＫ
+INFO:root:Bone 15: 左つま先ＩＫ先
+INFO:root:Bone 16: 腰
+INFO:root:Bone 17: 下半身
+INFO:root:Bone 18: 下半身先
+INFO:root:Bone 19: 上半身
+INFO:root:Bone 20: 上半身1
+INFO:root:Bone 21: 上半身2
+INFO:root:Bone 22: 首
+INFO:root:Bone 23: 頭
+INFO:root:Bone 24: 頭先
+INFO:root:Bone 25: 右目
+INFO:root:Bone 26: 右目戻
+INFO:root:Bone 27: 左目
+INFO:root:Bone 28: 左目戻
+INFO:root:Bone 29: 両目
+INFO:root:Bone 30: 両目先
+INFO:root:Bone 31: 右肩P
+INFO:root:Bone 32: 右肩
+INFO:root:Bone 33: 右肩C
+INFO:root:Bone 34: 右腕
+INFO:root:Bone 35: 右腕捩
+INFO:root:Bone 36: 右腕捩1
+INFO:root:Bone 37: 右腕捩2
+INFO:root:Bone 38: 右腕捩3
+INFO:root:Bone 39: 右ひじ
+INFO:root:Bone 40: 右手捩
+INFO:root:Bone 41: 右手捩1
+INFO:root:Bone 42: 右手捩2
+INFO:root:Bone 43: 右手捩3
+INFO:root:Bone 44: 右手首
+INFO:root:Bone 45: 右ダミー
+INFO:root:Bone 46: 右手先
+INFO:root:Bone 47: 右親指０
+INFO:root:Bone 48: 右親指１
+INFO:root:Bone 49: 右親指２
+INFO:root:Bone 50: 右親指先
+INFO:root:Bone 51: 右人指１
+INFO:root:Bone 52: 右人指２
+INFO:root:Bone 53: 右人指３
+INFO:root:Bone 54: 右人指先
+INFO:root:Bone 55: 右中指１
+INFO:root:Bone 56: 右中指２
+INFO:root:Bone 57: 右中指３
+INFO:root:Bone 58: 右中指先
+INFO:root:Bone 59: 右薬指１
+INFO:root:Bone 60: 右薬指２
+INFO:root:Bone 61: 右薬指３
+INFO:root:Bone 62: 右薬指先
+INFO:root:Bone 63: 右小指１
+INFO:root:Bone 64: 右小指２
+INFO:root:Bone 65: 右小指３
+INFO:root:Bone 66: 右小指先
+INFO:root:Bone 67: 左肩P
+INFO:root:Bone 68: 左肩
+INFO:root:Bone 69: 左肩C
+INFO:root:Bone 70: 左腕
+INFO:root:Bone 71: 左腕捩
+INFO:root:Bone 72: 左腕捩1
+INFO:root:Bone 73: 左腕捩2
+INFO:root:Bone 74: 左腕捩3
+INFO:root:Bone 75: 左ひじ
+INFO:root:Bone 76: 左手捩
+INFO:root:Bone 77: 左手捩1
+INFO:root:Bone 78: 左手捩2
+INFO:root:Bone 79: 左手捩3
+INFO:root:Bone 80: 左手首
+INFO:root:Bone 81: 左ダミー
+INFO:root:Bone 82: 左手先
+INFO:root:Bone 83: 左親指０
+INFO:root:Bone 84: 左親指１
+INFO:root:Bone 85: 左親指２
+INFO:root:Bone 86: 左親指先
+INFO:root:Bone 87: 左人指１
+INFO:root:Bone 88: 左人指２
+INFO:root:Bone 89: 左人指３
+INFO:root:Bone 90: 左人指先
+INFO:root:Bone 91: 左中指１
+INFO:root:Bone 92: 左中指２
+INFO:root:Bone 93: 左中指３
+INFO:root:Bone 94: 左中指先
+INFO:root:Bone 95: 左薬指１
+INFO:root:Bone 96: 左薬指２
+INFO:root:Bone 97: 左薬指３
+INFO:root:Bone 98: 左薬指先
+INFO:root:Bone 99: 左小指１
+INFO:root:Bone 100: 左小指２
+INFO:root:Bone 101: 左小指３
+INFO:root:Bone 102: 左小指先
+INFO:root:Bone 103: 腰キャンセル右
+INFO:root:Bone 104: 右足
+INFO:root:Bone 105: 右ひざ
+INFO:root:Bone 106: 右足首
+INFO:root:Bone 107: 右つま先
+INFO:root:Bone 108: 腰キャンセル左
+INFO:root:Bone 109: 左足
+INFO:root:Bone 110: 左ひざ
+INFO:root:Bone 111: 左足首
+INFO:root:Bone 112: 左つま先
+INFO:root:Bone 113: Bip001_Leg_L_M
+INFO:root:Bone 114: Bip001_Leg_L_F
+INFO:root:Bone 115: Bip001_Leg_L_B
+INFO:root:Bone 116: Bip001_Leg_R_M
+INFO:root:Bone 117: Bip001_Leg_R_F
+INFO:root:Bone 118: Bip001_Leg_R_B
+INFO:root:Bone 119: R_ChestBone01
+INFO:root:Bone 120: R_ChestBone02
+INFO:root:Bone 121: R_ChestBone02先
+INFO:root:Bone 122: L_ChestBone01
+INFO:root:Bone 123: L_ChestBone02
+INFO:root:Bone 124: L_ChestBone02先
+INFO:root:Bone 125: Fhair_1
+INFO:root:Bone 126: Fhair_2
+INFO:root:Bone 127: Fhair_3
+INFO:root:Bone 128: Fhair_4
+INFO:root:Bone 129: Fhair_5
+INFO:root:Bone 130: Fhair_6
+INFO:root:Bone 131: Fhair_7
+INFO:root:Bone 132: Fhair_8
+INFO:root:Bone 133: Fhair_9
+INFO:root:Bone 134: Fhair_10
+INFO:root:Bone 135: Flower
+INFO:root:Bone 136: 右Shair_1
+INFO:root:Bone 137: 右Shair_2
+INFO:root:Bone 138: 右Shair_3
+INFO:root:Bone 139: 右Shair_4
+INFO:root:Bone 140: 右Shair_5
+INFO:root:Bone 141: 右Shair_6
+INFO:root:Bone 142: 右Shair_7
+INFO:root:Bone 143: 右Shair_8
+INFO:root:Bone 144: 左Shair_1
+INFO:root:Bone 145: 左Shair_2
+INFO:root:Bone 146: 左Shair_3
+INFO:root:Bone 147: 左Shair_4
+INFO:root:Bone 148: 左Shair_5
+INFO:root:Bone 149: 左Shair_6
+INFO:root:Bone 150: 左Shair_7
+INFO:root:Bone 151: 左Shair_8
+INFO:root:Bone 152: 右Ear_1
+INFO:root:Bone 153: 右Ear_2
+INFO:root:Bone 154: 左Ear_1
+INFO:root:Bone 155: 左Ear_2
+INFO:root:Bone 156: 右TailROOT
+INFO:root:Bone 157: 右Tail_A_0
+INFO:root:Bone 158: 右Tail_A_1
+INFO:root:Bone 159: 右Tail_A_2
+INFO:root:Bone 160: 右Tail_A_3
+INFO:root:Bone 161: 右Tail_A_4
+INFO:root:Bone 162: 右Tail_A_5
+INFO:root:Bone 163: 右Tail_A_6
+INFO:root:Bone 164: 右Tail_A_7
+INFO:root:Bone 165: 右Tail_A_8
+INFO:root:Bone 166: 右Tail_A_9
+INFO:root:Bone 167: 右Hairpin_A_0
+INFO:root:Bone 168: 右Hairpin_A_1
+INFO:root:Bone 169: 右Hairpin_A_2
+INFO:root:Bone 170: 右Hairpin_A_3
+INFO:root:Bone 171: 右Hairpin_B_0
+INFO:root:Bone 172: 右Hairpin_B_1
+INFO:root:Bone 173: 右Hairpin_B_2
+INFO:root:Bone 174: 右Hairpin_C_0
+INFO:root:Bone 175: 右Hairpin_C
+INFO:root:Bone 176: 右Hairpin_C_2
+INFO:root:Bone 177: 右Hairpin_C_3
+INFO:root:Bone 178: 右Hairpin_C_4
+INFO:root:Bone 179: 右Hairpin_C_5
+INFO:root:Bone 180: 右Hairpin_D_0
+INFO:root:Bone 181: 右Hairpin_D_1
+INFO:root:Bone 182: 右Hairpin_D_2
+INFO:root:Bone 183: 右Hairpin_D_3
+INFO:root:Bone 184: 右Hairpin_D_4
+INFO:root:Bone 185: 右Hairpin_D_5
+INFO:root:Bone 186: 右Tail_B_0
+INFO:root:Bone 187: 右Tail_B_1
+INFO:root:Bone 188: 右Tail_B_2
+INFO:root:Bone 189: 右Tail_B_3
+INFO:root:Bone 190: 右Tail_B_4
+INFO:root:Bone 191: 右Tail_B_5
+INFO:root:Bone 192: 右Tail_B_6
+INFO:root:Bone 193: 右Tail_B_7
+INFO:root:Bone 194: 右Tail_B_8
+INFO:root:Bone 195: 右Tail_B_9
+INFO:root:Bone 196: 右Tail_B_10
+INFO:root:Bone 197: 右Tail_B_11
+INFO:root:Bone 198: 右Tail_B_12
+INFO:root:Bone 199: 右Tail_B_13
+INFO:root:Bone 200: 右Tail_B_14
+INFO:root:Bone 201: 右Tail_B_15
+INFO:root:Bone 202: 右Tail_B_16
+INFO:root:Bone 203: 右Tail_B_17
+INFO:root:Bone 204: 右Tail_B_18
+INFO:root:Bone 205: 右Tail_B_19
+INFO:root:Bone 206: 左TailROOT
+INFO:root:Bone 207: 左Tail_A_0
+INFO:root:Bone 208: 左Tail_A_1
+INFO:root:Bone 209: 左Tail_A_2
+INFO:root:Bone 210: 左Tail_A_3
+INFO:root:Bone 211: 左Tail_A_4
+INFO:root:Bone 212: 左Tail_A_5
+INFO:root:Bone 213: 左Tail_A_6
+INFO:root:Bone 214: 左Tail_A_7
+INFO:root:Bone 215: 左Tail_A_8
+INFO:root:Bone 216: 左Tail_A_9
+INFO:root:Bone 217: 左Hairpin_A_0
+INFO:root:Bone 218: 左Hairpin_A_1
+INFO:root:Bone 219: 左Hairpin_A_2
+INFO:root:Bone 220: 左Hairpin_A_3
+INFO:root:Bone 221: 左Hairpin_B_0
+INFO:root:Bone 222: 左Hairpin_B_1
+INFO:root:Bone 223: 左Hairpin_B_2
+INFO:root:Bone 224: 左Hairpin_C_0
+INFO:root:Bone 225: 左Hairpin_C
+INFO:root:Bone 226: 左Hairpin_C_2
+INFO:root:Bone 227: 左Hairpin_C_3
+INFO:root:Bone 228: 左Hairpin_C_4
+INFO:root:Bone 229: 左Hairpin_C_5
+INFO:root:Bone 230: 左Hairpin_D_0
+INFO:root:Bone 231: 左Hairpin_D_1
+INFO:root:Bone 232: 左Hairpin_D_2
+INFO:root:Bone 233: 左Hairpin_D_3
+INFO:root:Bone 234: 左Hairpin_D_4
+INFO:root:Bone 235: 左Hairpin_D_5
+INFO:root:Bone 236: 左Tail_B_0
+INFO:root:Bone 237: 左Tail_B_1
+INFO:root:Bone 238: 左Tail_B_2
+INFO:root:Bone 239: 左Tail_B_3
+INFO:root:Bone 240: 左Tail_B_4
+INFO:root:Bone 241: 左Tail_B_5
+INFO:root:Bone 242: 左Tail_B_6
+INFO:root:Bone 243: 左Tail_B_7
+INFO:root:Bone 244: 左Tail_B_8
+INFO:root:Bone 245: 左Tail_B_9
+INFO:root:Bone 246: 左Tail_B_10
+INFO:root:Bone 247: 左Tail_B_11
+INFO:root:Bone 248: 左Tail_B_12
+INFO:root:Bone 249: 左Tail_B_13
+INFO:root:Bone 250: 左Tail_B_14
+INFO:root:Bone 251: 左Tail_B_15
+INFO:root:Bone 252: 左Tail_B_16
+INFO:root:Bone 253: 左Tail_B_17
+INFO:root:Bone 254: 左Tail_B_18
+INFO:root:Bone 255: 左Tail_B_19
+INFO:root:Bone 256: Tie_0_1
+INFO:root:Bone 257: Tie_1_1
+INFO:root:Bone 258: Tie_2_1
+INFO:root:Bone 259: Tie_3_1
+INFO:root:Bone 260: Tie_4_1
+INFO:root:Bone 261: Tie_5_1
+INFO:root:Bone 262: Tie_6_1
+INFO:root:Bone 263: 右Collar_0_1
+INFO:root:Bone 264: 右Collar_1_1
+INFO:root:Bone 265: 右Collar_2_1
+INFO:root:Bone 266: 右Collar_3_1
+INFO:root:Bone 267: 右Collar_4_1
+INFO:root:Bone 268: 右Collar_5_1
+INFO:root:Bone 269: 右Collar_6_1
+INFO:root:Bone 270: 右Collar_7_1
+INFO:root:Bone 271: 右Collar_8_1
+INFO:root:Bone 272: 左Collar_0_1
+INFO:root:Bone 273: 左Collar_1_1
+INFO:root:Bone 274: 左Collar_2_1
+INFO:root:Bone 275: 左Collar_3_1
+INFO:root:Bone 276: 左Collar_4_1
+INFO:root:Bone 277: Bow_1
+INFO:root:Bone 278: Bow_2
+INFO:root:Bone 279: Bow_3
+INFO:root:Bone 280: Bow_4
+INFO:root:Bone 281: Bow_5
+INFO:root:Bone 282: Bow_6
+INFO:root:Bone 283: Bow_7
+INFO:root:Bone 284: Bow_8
+INFO:root:Bone 285: Bow_9
+INFO:root:Bone 286: Bow_10
+INFO:root:Bone 287: Bow_11
+INFO:root:Bone 288: Bow_12
+INFO:root:Bone 289: Bow_13
+INFO:root:Bone 290: Dress_0_0
+INFO:root:Bone 291: Dress_0_1
+INFO:root:Bone 292: Dress_0_2
+INFO:root:Bone 293: Dress_0_3
+INFO:root:Bone 294: Dress_0_4
+INFO:root:Bone 295: Dress_0_5
+INFO:root:Bone 296: Dress_0_6
+INFO:root:Bone 297: Dress_0_7
+INFO:root:Bone 298: Dress_0_8
+INFO:root:Bone 299: Dress_0_9
+INFO:root:Bone 300: Dress_0_10
+INFO:root:Bone 301: Dress_0_11
+INFO:root:Bone 302: Dress_0_12
+INFO:root:Bone 303: Dress_0_13
+INFO:root:Bone 304: Dress_0_14
+INFO:root:Bone 305: Dress_0_15
+INFO:root:Bone 306: Dress_0_16
+INFO:root:Bone 307: Dress_0_17
+INFO:root:Bone 308: Dress_0_18
+INFO:root:Bone 309: Dress_0_19
+INFO:root:Bone 310: Dress_1_0
+INFO:root:Bone 311: Dress_1_1
+INFO:root:Bone 312: Dress_1_2
+INFO:root:Bone 313: Dress_1_3
+INFO:root:Bone 314: Dress_1_4
+INFO:root:Bone 315: Dress_1_5
+INFO:root:Bone 316: Dress_1_6
+INFO:root:Bone 317: Dress_1_7
+INFO:root:Bone 318: Dress_1_8
+INFO:root:Bone 319: Dress_1_9
+INFO:root:Bone 320: Dress_1_10
+INFO:root:Bone 321: Dress_1_11
+INFO:root:Bone 322: Dress_1_12
+INFO:root:Bone 323: Dress_1_13
+INFO:root:Bone 324: Dress_1_14
+INFO:root:Bone 325: Dress_1_15
+INFO:root:Bone 326: Dress_1_16
+INFO:root:Bone 327: Dress_1_17
+INFO:root:Bone 328: Dress_1_18
+INFO:root:Bone 329: Dress_1_19
+INFO:root:Bone 330: Dress_2_0
+INFO:root:Bone 331: Dress_2_1
+INFO:root:Bone 332: Dress_2_2
+INFO:root:Bone 333: Dress_2_3
+INFO:root:Bone 334: Dress_2_4
+INFO:root:Bone 335: Dress_2_5
+INFO:root:Bone 336: Dress_2_6
+INFO:root:Bone 337: Dress_2_7
+INFO:root:Bone 338: Dress_2_8
+INFO:root:Bone 339: Dress_2_9
+INFO:root:Bone 340: Dress_2_10
+INFO:root:Bone 341: Dress_2_11
+INFO:root:Bone 342: Dress_2_12
+INFO:root:Bone 343: Dress_2_13
+INFO:root:Bone 344: Dress_2_14
+INFO:root:Bone 345: Dress_2_15
+INFO:root:Bone 346: Dress_2_16
+INFO:root:Bone 347: Dress_2_17
+INFO:root:Bone 348: Dress_2_18
+INFO:root:Bone 349: Dress_2_19
+INFO:root:Bone 350: Dress_3_0
+INFO:root:Bone 351: Dress_3_1
+INFO:root:Bone 352: Dress_3_2
+INFO:root:Bone 353: Dress_3_3
+INFO:root:Bone 354: Dress_3_4
+INFO:root:Bone 355: Dress_3_5
+INFO:root:Bone 356: Dress_3_6
+INFO:root:Bone 357: Dress_3_7
+INFO:root:Bone 358: Dress_3_8
+INFO:root:Bone 359: Dress_3_9
+INFO:root:Bone 360: Dress_3_10
+INFO:root:Bone 361: Dress_3_11
+INFO:root:Bone 362: Dress_3_12
+INFO:root:Bone 363: Dress_3_13
+INFO:root:Bone 364: Dress_3_14
+INFO:root:Bone 365: Dress_3_15
+INFO:root:Bone 366: Dress_3_16
+INFO:root:Bone 367: Dress_3_17
+INFO:root:Bone 368: Dress_3_18
+INFO:root:Bone 369: Dress_3_19
+INFO:root:Bone 370: Dress_4_0
+INFO:root:Bone 371: Dress_4_1
+INFO:root:Bone 372: Dress_4_2
+INFO:root:Bone 373: Dress_4_3
+INFO:root:Bone 374: Dress_4_4
+INFO:root:Bone 375: Dress_4_5
+INFO:root:Bone 376: Dress_4_6
+INFO:root:Bone 377: Dress_4_7
+INFO:root:Bone 378: Dress_4_8
+INFO:root:Bone 379: Dress_4_9
+INFO:root:Bone 380: Dress_4_10
+INFO:root:Bone 381: Dress_4_11
+INFO:root:Bone 382: Dress_4_12
+INFO:root:Bone 383: Dress_4_13
+INFO:root:Bone 384: Dress_4_14
+INFO:root:Bone 385: Dress_4_15
+INFO:root:Bone 386: Dress_4_16
+INFO:root:Bone 387: Dress_4_17
+INFO:root:Bone 388: Dress_4_18
+INFO:root:Bone 389: Dress_4_19
+INFO:root:Bone 390: Dress_5_1
+INFO:root:Bone 391: Dress_5_2
+INFO:root:Bone 392: Dress_5_3
+INFO:root:Bone 393: Dress_5_4
+INFO:root:Bone 394: Dress_5_5
+INFO:root:Bone 395: Dress_5_6
+INFO:root:Bone 396: Dress_5_7
+INFO:root:Bone 397: Dress_5_8
+INFO:root:Bone 398: Dress_5_9
+INFO:root:Bone 399: Dress_5_10
+INFO:root:Bone 400: Dress_5_11
+INFO:root:Bone 401: Dress_5_12
+INFO:root:Bone 402: Dress_5_13
+INFO:root:Bone 403: Dress_5_14
+INFO:root:Bone 404: Dress_5_15
+INFO:root:Bone 405: Dress_5_16
+INFO:root:Bone 406: Dress_5_17
+INFO:root:Bone 407: Dress_5_18
+INFO:root:Bone 408: Dress_5_19
+INFO:root:Bone 409: Dress_6_1
+INFO:root:Bone 410: Dress_6_2
+INFO:root:Bone 411: Dress_6_3
+INFO:root:Bone 412: Dress_6_4
+INFO:root:Bone 413: Dress_6_5
+INFO:root:Bone 414: Dress_6_6
+INFO:root:Bone 415: Dress_6_7
+INFO:root:Bone 416: Dress_6_8
+INFO:root:Bone 417: Dress_6_9
+INFO:root:Bone 418: Dress_6_10
+INFO:root:Bone 419: Dress_6_11
+INFO:root:Bone 420: Dress_6_12
+INFO:root:Bone 421: Dress_6_13
+INFO:root:Bone 422: Dress_6_14
+INFO:root:Bone 423: Dress_6_15
+INFO:root:Bone 424: Dress_6_16
+INFO:root:Bone 425: Dress_6_17
+INFO:root:Bone 426: Dress_6_18
+INFO:root:Bone 427: Dress_6_19
+INFO:root:Bone 428: Dress_7_1
+INFO:root:Bone 429: Dress_7_2
+INFO:root:Bone 430: Dress_7_3
+INFO:root:Bone 431: Dress_7_4
+INFO:root:Bone 432: Dress_7_5
+INFO:root:Bone 433: Dress_7_6
+INFO:root:Bone 434: Dress_7_7
+INFO:root:Bone 435: Dress_7_8
+INFO:root:Bone 436: Dress_7_9
+INFO:root:Bone 437: Dress_7_10
+INFO:root:Bone 438: Dress_7_11
+INFO:root:Bone 439: Dress_7_12
+INFO:root:Bone 440: Dress_7_13
+INFO:root:Bone 441: Dress_7_14
+INFO:root:Bone 442: Dress_7_15
+INFO:root:Bone 443: Dress_7_16
+INFO:root:Bone 444: Dress_7_17
+INFO:root:Bone 445: Dress_7_18
+INFO:root:Bone 446: Dress_7_19
+INFO:root:Bone 447: 右足D
+INFO:root:Bone 448: 右ひざD
+INFO:root:Bone 449: 右足首D
+INFO:root:Bone 450: 右足先EX
+INFO:root:Bone 451: 左足D
+INFO:root:Bone 452: 左ひざD
+INFO:root:Bone 453: 左足首D
+INFO:root:Bone 454: 左足先EX
+INFO:root:Bone 455: 左Shair_7锤
+INFO:root:Bone 456: 左Shair_6锤
+INFO:root:Bone 457: 左Shair_5锤
+INFO:root:Bone 458: 左Shair_3锤
+INFO:root:Bone 459: 左Shair_2锤
+INFO:root:Bone 460: 左Shair_1锤
+INFO:root:Bone 461: 右Shair_7锤
+INFO:root:Bone 462: 右Shair_6锤
+INFO:root:Bone 463: 右Shair_5锤
+INFO:root:Bone 464: 右Shair_3锤
+INFO:root:Bone 465: 右Shair_2锤
+INFO:root:Bone 466: 右Shair_1锤
+INFO:root:Bone 467: Flower锤
+INFO:root:Bone 468: Fhair_9锤
+INFO:root:Bone 469: Fhair_8锤
+INFO:root:Bone 470: Fhair_7锤
+INFO:root:Bone 471: Fhair_5锤
+INFO:root:Bone 472: Fhair_4锤
+INFO:root:Bone 473: Fhair_3锤
+INFO:root:Bone 474: Fhair_2锤
+INFO:root:Bone 475: Fhair_1锤
+INFO:root:----- Loaded 476 bones.
+INFO:root:
+INFO:root:------------------------------
+INFO:root: Load Morphs
+INFO:root:------------------------------
+INFO:root:VertexMorph 0: 困る
+INFO:root:VertexMorph 1: 困る左
+INFO:root:VertexMorph 2: 困る右
+INFO:root:VertexMorph 3: にこり
+INFO:root:VertexMorph 4: にこり左
+INFO:root:VertexMorph 5: にこり右
+INFO:root:VertexMorph 6: にこり２
+INFO:root:VertexMorph 7: にこり２左
+INFO:root:VertexMorph 8: にこり２右
+INFO:root:VertexMorph 9: 怒り
+INFO:root:VertexMorph 10: 怒り左
+INFO:root:VertexMorph 11: 怒り右
+INFO:root:VertexMorph 12: 上
+INFO:root:VertexMorph 13: 上左
+INFO:root:VertexMorph 14: 上右
+INFO:root:VertexMorph 15: 下
+INFO:root:VertexMorph 16: 下左
+INFO:root:VertexMorph 17: 下右
+INFO:root:VertexMorph 18: 平行
+INFO:root:VertexMorph 19: 平行左
+INFO:root:VertexMorph 20: 平行右
+INFO:root:VertexMorph 21: 入
+INFO:root:VertexMorph 22: 入左
+INFO:root:VertexMorph 23: 入右
+INFO:root:VertexMorph 24: まばたき
+INFO:root:VertexMorph 25: ウィンク２
+INFO:root:VertexMorph 26: ウィンク２右
+INFO:root:VertexMorph 27: 笑い
+INFO:root:VertexMorph 28: ウィンク
+INFO:root:VertexMorph 29: ウィンク右
+INFO:root:VertexMorph 30: じと目
+INFO:root:VertexMorph 31: じと目左
+INFO:root:VertexMorph 32: じと目右
+INFO:root:VertexMorph 33: びっくり
+INFO:root:VertexMorph 34: びっくり左
+INFO:root:VertexMorph 35: びっくり右
+INFO:root:VertexMorph 36: キリッ
+INFO:root:VertexMorph 37: キリッ左
+INFO:root:VertexMorph 38: キリッ右
+INFO:root:VertexMorph 39: たれ目
+INFO:root:VertexMorph 40: たれ目左
+INFO:root:VertexMorph 41: たれ目右
+INFO:root:VertexMorph 42: 笑い目
+INFO:root:VertexMorph 43: 笑い目左
+INFO:root:VertexMorph 44: 笑い目右
+INFO:root:VertexMorph 45: 悲しい目
+INFO:root:VertexMorph 46: 悲しい目左
+INFO:root:VertexMorph 47: 悲しい目右
+INFO:root:VertexMorph 48: 瞳小
+INFO:root:VertexMorph 49: 瞳小左
+INFO:root:VertexMorph 50: 瞳小右
+INFO:root:VertexMorph 51: 恐ろしい子！
+INFO:root:VertexMorph 52: 恐ろしい子！左
+INFO:root:VertexMorph 53: 恐ろしい子！右
+INFO:root:VertexMorph 54: カメラ目
+INFO:root:VertexMorph 55: Up
+INFO:root:VertexMorph 56: Down
+INFO:root:VertexMorph 57: Right
+INFO:root:VertexMorph 58: Left
+INFO:root:VertexMorph 59: あ
+INFO:root:VertexMorph 60: あ２
+INFO:root:VertexMorph 61: ああ
+INFO:root:VertexMorph 62: い
+INFO:root:VertexMorph 63: い２
+INFO:root:VertexMorph 64: う
+INFO:root:VertexMorph 65: う２
+INFO:root:VertexMorph 66: え
+INFO:root:VertexMorph 67: え２
+INFO:root:VertexMorph 68: お
+INFO:root:VertexMorph 69: お２
+INFO:root:VertexMorph 70: ワ
+INFO:root:VertexMorph 71: ん
+INFO:root:VertexMorph 72: ん２
+INFO:root:VertexMorph 73: ∧
+INFO:root:VertexMorph 74: □
+INFO:root:VertexMorph 75: なんで
+INFO:root:VertexMorph 76: ぺろっ
+INFO:root:VertexMorph 77: てへぺろ
+INFO:root:VertexMorph 78: 口角下げ左
+INFO:root:VertexMorph 79: 口角下げ右
+INFO:root:VertexMorph 80: 口角上げ左
+INFO:root:VertexMorph 81: 口角上げ右
+INFO:root:VertexMorph 82: 口横広げ左
+INFO:root:VertexMorph 83: 口横広げ右
+INFO:root:VertexMorph 84: 口横広げ2右
+INFO:root:VertexMorph 85: 口横広げ2左
+INFO:root:VertexMorph 86: 口上
+INFO:root:VertexMorph 87: 口下
+INFO:root:VertexMorph 88: 口右
+INFO:root:VertexMorph 89: 口左
+INFO:root:VertexMorph 90: 口角前
+INFO:root:VertexMorph 91: 口横縮小
+INFO:root:VertexMorph 92: 齶右
+INFO:root:VertexMorph 93: 齶左
+INFO:root:VertexMorph 94: 齶前
+INFO:root:VertexMorph 95: 齶上
+INFO:root:VertexMorph 96: 鼻上
+INFO:root:VertexMorph 97: 鼻下
+INFO:root:VertexMorph 98: 唇中
+INFO:root:VertexMorph 99: 星目
+INFO:root:VertexMorph 100: 星目2
+INFO:root:VertexMorph 101: はぁと
+INFO:root:VertexMorph 102: はぁと2
+INFO:root:VertexMorph 103: FaceRed
+INFO:root:VertexMorph 104: #
+INFO:root:VertexMorph 105: #2
+INFO:root:VertexMorph 106: ？
+INFO:root:VertexMorph 107: ！
+INFO:root:VertexMorph 108: ZZZ
+INFO:root:VertexMorph 109: 汗
+INFO:root:VertexMorph 110: はちゅ
+INFO:root:VertexMorph 111: 惊
+INFO:root:VertexMorph 112: ……
+INFO:root:VertexMorph 113: 照れ
+INFO:root:VertexMorph 114: 照れ2
+INFO:root:VertexMorph 115: 涙
+INFO:root:----- Loaded 116 morphs.
+INFO:root:
+INFO:root:------------------------------
+INFO:root: Load Display Items
+INFO:root:------------------------------
+INFO:root:Display Item 0: Root
+INFO:root:Display Item 1: 表情
+INFO:root:Display Item 2: センター
+INFO:root:Display Item 3: ＩＫ
+INFO:root:Display Item 4: 体(上)
+INFO:root:Display Item 5: 腕
+INFO:root:Display Item 6: 指
+INFO:root:Display Item 7: 体(下)
+INFO:root:Display Item 8: 足
+INFO:root:Display Item 9: 面
+INFO:root:Display Item 10: 髪
+INFO:root:Display Item 11: リボン
+INFO:root:Display Item 12: スカート
+INFO:root:Display Item 13: その他
+INFO:root:----- Loaded 14 display items.
+INFO:root:
+INFO:root:------------------------------
+INFO:root: Load Rigid Bodies
+INFO:root:------------------------------
+INFO:root:Rigid Body 0: 腰
+INFO:root:Rigid Body 1: 下半身
+INFO:root:Rigid Body 2: 上半身
+INFO:root:Rigid Body 3: 上半身1
+INFO:root:Rigid Body 4: 上半身2
+INFO:root:Rigid Body 5: 胸
+INFO:root:Rigid Body 6: 首
+INFO:root:Rigid Body 7: 頭
+INFO:root:Rigid Body 8: 头
+INFO:root:Rigid Body 9: 右肩
+INFO:root:Rigid Body 10: 右腕
+INFO:root:Rigid Body 11: 右ひじ
+INFO:root:Rigid Body 12: 右手首
+INFO:root:Rigid Body 13: 左肩
+INFO:root:Rigid Body 14: 左腕
+INFO:root:Rigid Body 15: 左ひじ
+INFO:root:Rigid Body 16: 左手首
+INFO:root:Rigid Body 17: 右足
+INFO:root:Rigid Body 18: 右ひざ
+INFO:root:Rigid Body 19: 右足首
+INFO:root:Rigid Body 20: 左足
+INFO:root:Rigid Body 21: 左ひざ
+INFO:root:Rigid Body 22: 左足首
+INFO:root:Rigid Body 23: Fhair_1
+INFO:root:Rigid Body 24: Fhair_2
+INFO:root:Rigid Body 25: Fhair_3
+INFO:root:Rigid Body 26: Fhair_4
+INFO:root:Rigid Body 27: Fhair_5
+INFO:root:Rigid Body 28: Fhair_7
+INFO:root:Rigid Body 29: Fhair_8
+INFO:root:Rigid Body 30: Fhair_9
+INFO:root:Rigid Body 31: Flower
+INFO:root:Rigid Body 32: 右Shair_1
+INFO:root:Rigid Body 33: 右Shair_2
+INFO:root:Rigid Body 34: 右Shair_3
+INFO:root:Rigid Body 35: 右Shair_5
+INFO:root:Rigid Body 36: 右Shair_6
+INFO:root:Rigid Body 37: 右Shair_7
+INFO:root:Rigid Body 38: 左Shair_1
+INFO:root:Rigid Body 39: 左Shair_2
+INFO:root:Rigid Body 40: 左Shair_3
+INFO:root:Rigid Body 41: 左Shair_5
+INFO:root:Rigid Body 42: 左Shair_6
+INFO:root:Rigid Body 43: 左Shair_7
+INFO:root:Rigid Body 44: 右Ear_1
+INFO:root:Rigid Body 45: 左Ear_1
+INFO:root:Rigid Body 46: 右TailROOT
+INFO:root:Rigid Body 47: 右Tail_A_0
+INFO:root:Rigid Body 48: 右Tail_A_1
+INFO:root:Rigid Body 49: 右Tail_A_2
+INFO:root:Rigid Body 50: 右Tail_A_3
+INFO:root:Rigid Body 51: 右Tail_A_4
+INFO:root:Rigid Body 52: 右Tail_A_5
+INFO:root:Rigid Body 53: 右Tail_A_6
+INFO:root:Rigid Body 54: 右Tail_A_7
+INFO:root:Rigid Body 55: 右Tail_A_8
+INFO:root:Rigid Body 56: 右Hairpin_A_0
+INFO:root:Rigid Body 57: 右Hairpin_A_1
+INFO:root:Rigid Body 58: 右Hairpin_A_2
+INFO:root:Rigid Body 59: 右Hairpin_B_0
+INFO:root:Rigid Body 60: 右Hairpin_B_1
+INFO:root:Rigid Body 61: 右Hairpin_C_0
+INFO:root:Rigid Body 62: 右Hairpin_C
+INFO:root:Rigid Body 63: 右Hairpin_C_2
+INFO:root:Rigid Body 64: 右Hairpin_C_3
+INFO:root:Rigid Body 65: 右Hairpin_C_4
+INFO:root:Rigid Body 66: 右Hairpin_D_0
+INFO:root:Rigid Body 67: 右Hairpin_D_1
+INFO:root:Rigid Body 68: 右Hairpin_D_2
+INFO:root:Rigid Body 69: 右Hairpin_D_3
+INFO:root:Rigid Body 70: 右Hairpin_D_4
+INFO:root:Rigid Body 71: 右Tail_B_0
+INFO:root:Rigid Body 72: 右Tail_B_1
+INFO:root:Rigid Body 73: 右Tail_B_2
+INFO:root:Rigid Body 74: 右Tail_B_3
+INFO:root:Rigid Body 75: 右Tail_B_4
+INFO:root:Rigid Body 76: 右Tail_B_5
+INFO:root:Rigid Body 77: 右Tail_B_6
+INFO:root:Rigid Body 78: 右Tail_B_7
+INFO:root:Rigid Body 79: 右Tail_B_8
+INFO:root:Rigid Body 80: 右Tail_B_9
+INFO:root:Rigid Body 81: 右Tail_B_10
+INFO:root:Rigid Body 82: 右Tail_B_11
+INFO:root:Rigid Body 83: 右Tail_B_12
+INFO:root:Rigid Body 84: 右Tail_B_13
+INFO:root:Rigid Body 85: 右Tail_B_14
+INFO:root:Rigid Body 86: 右Tail_B_15
+INFO:root:Rigid Body 87: 右Tail_B_16
+INFO:root:Rigid Body 88: 右Tail_B_17
+INFO:root:Rigid Body 89: 右Tail_B_18
+INFO:root:Rigid Body 90: 左TailROOT
+INFO:root:Rigid Body 91: 左Tail_A_0
+INFO:root:Rigid Body 92: 左Tail_A_1
+INFO:root:Rigid Body 93: 左Tail_A_2
+INFO:root:Rigid Body 94: 左Tail_A_3
+INFO:root:Rigid Body 95: 左Tail_A_4
+INFO:root:Rigid Body 96: 左Tail_A_5
+INFO:root:Rigid Body 97: 左Tail_A_6
+INFO:root:Rigid Body 98: 左Tail_A_7
+INFO:root:Rigid Body 99: 左Tail_A_8
+INFO:root:Rigid Body 100: 左Hairpin_A_0
+INFO:root:Rigid Body 101: 左Hairpin_A_1
+INFO:root:Rigid Body 102: 左Hairpin_A_2
+INFO:root:Rigid Body 103: 左Hairpin_B_0
+INFO:root:Rigid Body 104: 左Hairpin_B_1
+INFO:root:Rigid Body 105: 左Hairpin_C_0
+INFO:root:Rigid Body 106: 左Hairpin_C
+INFO:root:Rigid Body 107: 左Hairpin_C_2
+INFO:root:Rigid Body 108: 左Hairpin_C_3
+INFO:root:Rigid Body 109: 左Hairpin_C_4
+INFO:root:Rigid Body 110: 左Hairpin_D_0
+INFO:root:Rigid Body 111: 左Hairpin_D_1
+INFO:root:Rigid Body 112: 左Hairpin_D_2
+INFO:root:Rigid Body 113: 左Hairpin_D_3
+INFO:root:Rigid Body 114: 左Hairpin_D_4
+INFO:root:Rigid Body 115: 左Tail_B_0
+INFO:root:Rigid Body 116: 左Tail_B_1
+INFO:root:Rigid Body 117: 左Tail_B_2
+INFO:root:Rigid Body 118: 左Tail_B_3
+INFO:root:Rigid Body 119: 左Tail_B_4
+INFO:root:Rigid Body 120: 左Tail_B_5
+INFO:root:Rigid Body 121: 左Tail_B_6
+INFO:root:Rigid Body 122: 左Tail_B_7
+INFO:root:Rigid Body 123: 左Tail_B_8
+INFO:root:Rigid Body 124: 左Tail_B_9
+INFO:root:Rigid Body 125: 左Tail_B_10
+INFO:root:Rigid Body 126: 左Tail_B_11
+INFO:root:Rigid Body 127: 左Tail_B_12
+INFO:root:Rigid Body 128: 左Tail_B_13
+INFO:root:Rigid Body 129: 左Tail_B_14
+INFO:root:Rigid Body 130: 左Tail_B_15
+INFO:root:Rigid Body 131: 左Tail_B_16
+INFO:root:Rigid Body 132: 左Tail_B_17
+INFO:root:Rigid Body 133: 左Tail_B_18
+INFO:root:Rigid Body 134: Tie_0_1
+INFO:root:Rigid Body 135: Tie_1_1
+INFO:root:Rigid Body 136: Tie_2_1
+INFO:root:Rigid Body 137: Tie_3_1
+INFO:root:Rigid Body 138: Tie_4_1
+INFO:root:Rigid Body 139: Tie_5_1
+INFO:root:Rigid Body 140: 右Collar_0_1
+INFO:root:Rigid Body 141: 右Collar_1_1
+INFO:root:Rigid Body 142: 右Collar_2_1
+INFO:root:Rigid Body 143: 右Collar_3_1
+INFO:root:Rigid Body 144: 右Collar_4_1
+INFO:root:Rigid Body 145: 右Collar_5_1
+INFO:root:Rigid Body 146: 右Collar_6_1
+INFO:root:Rigid Body 147: 右Collar_7_1
+INFO:root:Rigid Body 148: 左Collar_0_1
+INFO:root:Rigid Body 149: 左Collar_1_1
+INFO:root:Rigid Body 150: 左Collar_2_1
+INFO:root:Rigid Body 151: 左Collar_3_1
+INFO:root:Rigid Body 152: Bow_1
+INFO:root:Rigid Body 153: Bow_3
+INFO:root:Rigid Body 154: Bow_5
+INFO:root:Rigid Body 155: Bow_7
+INFO:root:Rigid Body 156: Bow_8
+INFO:root:Rigid Body 157: Bow_10
+INFO:root:Rigid Body 158: Bow_11
+INFO:root:Rigid Body 159: Bow_12
+INFO:root:Rigid Body 160: Dress_0_0
+INFO:root:Rigid Body 161: Dress_0_1
+INFO:root:Rigid Body 162: Dress_0_2
+INFO:root:Rigid Body 163: Dress_0_3
+INFO:root:Rigid Body 164: Dress_0_4
+INFO:root:Rigid Body 165: Dress_0_5
+INFO:root:Rigid Body 166: Dress_0_6
+INFO:root:Rigid Body 167: Dress_0_7
+INFO:root:Rigid Body 168: Dress_0_8
+INFO:root:Rigid Body 169: Dress_0_9
+INFO:root:Rigid Body 170: Dress_0_10
+INFO:root:Rigid Body 171: Dress_0_11
+INFO:root:Rigid Body 172: Dress_0_12
+INFO:root:Rigid Body 173: Dress_0_13
+INFO:root:Rigid Body 174: Dress_0_14
+INFO:root:Rigid Body 175: Dress_0_15
+INFO:root:Rigid Body 176: Dress_0_16
+INFO:root:Rigid Body 177: Dress_0_17
+INFO:root:Rigid Body 178: Dress_0_18
+INFO:root:Rigid Body 179: Dress_0_19
+INFO:root:Rigid Body 180: Dress_1_0
+INFO:root:Rigid Body 181: Dress_1_1
+INFO:root:Rigid Body 182: Dress_1_2
+INFO:root:Rigid Body 183: Dress_1_3
+INFO:root:Rigid Body 184: Dress_1_4
+INFO:root:Rigid Body 185: Dress_1_5
+INFO:root:Rigid Body 186: Dress_1_6
+INFO:root:Rigid Body 187: Dress_1_7
+INFO:root:Rigid Body 188: Dress_1_8
+INFO:root:Rigid Body 189: Dress_1_9
+INFO:root:Rigid Body 190: Dress_1_10
+INFO:root:Rigid Body 191: Dress_1_11
+INFO:root:Rigid Body 192: Dress_1_12
+INFO:root:Rigid Body 193: Dress_1_13
+INFO:root:Rigid Body 194: Dress_1_14
+INFO:root:Rigid Body 195: Dress_1_15
+INFO:root:Rigid Body 196: Dress_1_16
+INFO:root:Rigid Body 197: Dress_1_17
+INFO:root:Rigid Body 198: Dress_1_18
+INFO:root:Rigid Body 199: Dress_1_19
+INFO:root:Rigid Body 200: Dress_2_0
+INFO:root:Rigid Body 201: Dress_2_1
+INFO:root:Rigid Body 202: Dress_2_2
+INFO:root:Rigid Body 203: Dress_2_3
+INFO:root:Rigid Body 204: Dress_2_4
+INFO:root:Rigid Body 205: Dress_2_5
+INFO:root:Rigid Body 206: Dress_2_6
+INFO:root:Rigid Body 207: Dress_2_7
+INFO:root:Rigid Body 208: Dress_2_8
+INFO:root:Rigid Body 209: Dress_2_9
+INFO:root:Rigid Body 210: Dress_2_10
+INFO:root:Rigid Body 211: Dress_2_11
+INFO:root:Rigid Body 212: Dress_2_12
+INFO:root:Rigid Body 213: Dress_2_13
+INFO:root:Rigid Body 214: Dress_2_14
+INFO:root:Rigid Body 215: Dress_2_15
+INFO:root:Rigid Body 216: Dress_2_16
+INFO:root:Rigid Body 217: Dress_2_17
+INFO:root:Rigid Body 218: Dress_2_18
+INFO:root:Rigid Body 219: Dress_2_19
+INFO:root:Rigid Body 220: Dress_3_0
+INFO:root:Rigid Body 221: Dress_3_1
+INFO:root:Rigid Body 222: Dress_3_2
+INFO:root:Rigid Body 223: Dress_3_3
+INFO:root:Rigid Body 224: Dress_3_4
+INFO:root:Rigid Body 225: Dress_3_5
+INFO:root:Rigid Body 226: Dress_3_6
+INFO:root:Rigid Body 227: Dress_3_7
+INFO:root:Rigid Body 228: Dress_3_8
+INFO:root:Rigid Body 229: Dress_3_9
+INFO:root:Rigid Body 230: Dress_3_10
+INFO:root:Rigid Body 231: Dress_3_11
+INFO:root:Rigid Body 232: Dress_3_12
+INFO:root:Rigid Body 233: Dress_3_13
+INFO:root:Rigid Body 234: Dress_3_14
+INFO:root:Rigid Body 235: Dress_3_15
+INFO:root:Rigid Body 236: Dress_3_16
+INFO:root:Rigid Body 237: Dress_3_17
+INFO:root:Rigid Body 238: Dress_3_18
+INFO:root:Rigid Body 239: Dress_3_19
+INFO:root:Rigid Body 240: Dress_4_1
+INFO:root:Rigid Body 241: Dress_4_2
+INFO:root:Rigid Body 242: Dress_4_3
+INFO:root:Rigid Body 243: Dress_4_4
+INFO:root:Rigid Body 244: Dress_4_5
+INFO:root:Rigid Body 245: Dress_4_6
+INFO:root:Rigid Body 246: Dress_4_7
+INFO:root:Rigid Body 247: Dress_4_8
+INFO:root:Rigid Body 248: Dress_4_9
+INFO:root:Rigid Body 249: Dress_4_10
+INFO:root:Rigid Body 250: Dress_4_11
+INFO:root:Rigid Body 251: Dress_4_12
+INFO:root:Rigid Body 252: Dress_4_13
+INFO:root:Rigid Body 253: Dress_4_14
+INFO:root:Rigid Body 254: Dress_4_15
+INFO:root:Rigid Body 255: Dress_4_16
+INFO:root:Rigid Body 256: Dress_4_17
+INFO:root:Rigid Body 257: Dress_4_18
+INFO:root:Rigid Body 258: Dress_4_19
+INFO:root:Rigid Body 259: Dress_5_1
+INFO:root:Rigid Body 260: Dress_5_2
+INFO:root:Rigid Body 261: Dress_5_3
+INFO:root:Rigid Body 262: Dress_5_4
+INFO:root:Rigid Body 263: Dress_5_5
+INFO:root:Rigid Body 264: Dress_5_6
+INFO:root:Rigid Body 265: Dress_5_7
+INFO:root:Rigid Body 266: Dress_5_8
+INFO:root:Rigid Body 267: Dress_5_9
+INFO:root:Rigid Body 268: Dress_5_10
+INFO:root:Rigid Body 269: Dress_5_11
+INFO:root:Rigid Body 270: Dress_5_12
+INFO:root:Rigid Body 271: Dress_5_13
+INFO:root:Rigid Body 272: Dress_5_14
+INFO:root:Rigid Body 273: Dress_5_15
+INFO:root:Rigid Body 274: Dress_5_16
+INFO:root:Rigid Body 275: Dress_5_17
+INFO:root:Rigid Body 276: Dress_5_18
+INFO:root:Rigid Body 277: Dress_5_19
+INFO:root:Rigid Body 278: Dress_6_1
+INFO:root:Rigid Body 279: Dress_6_2
+INFO:root:Rigid Body 280: Dress_6_3
+INFO:root:Rigid Body 281: Dress_6_4
+INFO:root:Rigid Body 282: Dress_6_5
+INFO:root:Rigid Body 283: Dress_6_6
+INFO:root:Rigid Body 284: Dress_6_7
+INFO:root:Rigid Body 285: Dress_6_8
+INFO:root:Rigid Body 286: Dress_6_9
+INFO:root:Rigid Body 287: Dress_6_10
+INFO:root:Rigid Body 288: Dress_6_11
+INFO:root:Rigid Body 289: Dress_6_12
+INFO:root:Rigid Body 290: Dress_6_13
+INFO:root:Rigid Body 291: Dress_6_14
+INFO:root:Rigid Body 292: Dress_6_15
+INFO:root:Rigid Body 293: Dress_6_16
+INFO:root:Rigid Body 294: Dress_6_17
+INFO:root:Rigid Body 295: Dress_6_18
+INFO:root:Rigid Body 296: Dress_6_19
+INFO:root:Rigid Body 297: Fhair_1锤
+INFO:root:Rigid Body 298: Fhair_2锤
+INFO:root:Rigid Body 299: Fhair_3锤
+INFO:root:Rigid Body 300: Fhair_4锤
+INFO:root:Rigid Body 301: Fhair_5锤
+INFO:root:Rigid Body 302: Fhair_7锤
+INFO:root:Rigid Body 303: Fhair_8锤
+INFO:root:Rigid Body 304: Fhair_9锤
+INFO:root:Rigid Body 305: Flower锤
+INFO:root:Rigid Body 306: 右Shair_1锤
+INFO:root:Rigid Body 307: 右Shair_2锤
+INFO:root:Rigid Body 308: 右Shair_3锤
+INFO:root:Rigid Body 309: 右Shair_5锤
+INFO:root:Rigid Body 310: 右Shair_6锤
+INFO:root:Rigid Body 311: 右Shair_7锤
+INFO:root:Rigid Body 312: 左Shair_1锤
+INFO:root:Rigid Body 313: 左Shair_2锤
+INFO:root:Rigid Body 314: 左Shair_3锤
+INFO:root:Rigid Body 315: 左Shair_5锤
+INFO:root:Rigid Body 316: 左Shair_6锤
+INFO:root:Rigid Body 317: 左Shair_7锤
+INFO:root:----- Loaded 318 rigid bodies.
+INFO:root:
+INFO:root:------------------------------
+INFO:root: Load Joints
+INFO:root:------------------------------
+INFO:root:Joint 0: Fhair_1
+INFO:root:Joint 1: Fhair_2
+INFO:root:Joint 2: Fhair_3
+INFO:root:Joint 3: Fhair_4
+INFO:root:Joint 4: Fhair_5
+INFO:root:Joint 5: Fhair_7
+INFO:root:Joint 6: Fhair_8
+INFO:root:Joint 7: Fhair_9
+INFO:root:Joint 8: Flower
+INFO:root:Joint 9: 右Shair_1
+INFO:root:Joint 10: 右Shair_2
+INFO:root:Joint 11: 右Shair_3
+INFO:root:Joint 12: 右Shair_5
+INFO:root:Joint 13: 右Shair_6
+INFO:root:Joint 14: 右Shair_7
+INFO:root:Joint 15: 左Shair_1
+INFO:root:Joint 16: 左Shair_2
+INFO:root:Joint 17: 左Shair_3
+INFO:root:Joint 18: 左Shair_5
+INFO:root:Joint 19: 左Shair_6
+INFO:root:Joint 20: 左Shair_7
+INFO:root:Joint 21: 右Ear_1
+INFO:root:Joint 22: 左Ear_1
+INFO:root:Joint 23: 右TailROOT
+INFO:root:Joint 24: 右Tail_A_0
+INFO:root:Joint 25: 右Tail_A_1
+INFO:root:Joint 26: 右Tail_A_2
+INFO:root:Joint 27: 右Tail_A_3
+INFO:root:Joint 28: 右Tail_A_4
+INFO:root:Joint 29: 右Tail_A_5
+INFO:root:Joint 30: 右Tail_A_6
+INFO:root:Joint 31: 右Tail_A_7
+INFO:root:Joint 32: 右Tail_A_8
+INFO:root:Joint 33: 右Hairpin_A_0
+INFO:root:Joint 34: 右Hairpin_A_1
+INFO:root:Joint 35: 右Hairpin_A_2
+INFO:root:Joint 36: 右Hairpin_B_0
+INFO:root:Joint 37: 右Hairpin_B_1
+INFO:root:Joint 38: 右Hairpin_C_0
+INFO:root:Joint 39: 右Hairpin_C
+INFO:root:Joint 40: 右Hairpin_C_2
+INFO:root:Joint 41: 右Hairpin_C_3
+INFO:root:Joint 42: 右Hairpin_C_4
+INFO:root:Joint 43: 右Hairpin_D_0
+INFO:root:Joint 44: 右Hairpin_D_1
+INFO:root:Joint 45: 右Hairpin_D_2
+INFO:root:Joint 46: 右Hairpin_D_3
+INFO:root:Joint 47: 右Hairpin_D_4
+INFO:root:Joint 48: 右Tail_B_0
+INFO:root:Joint 49: 右Tail_B_1
+INFO:root:Joint 50: 右Tail_B_2
+INFO:root:Joint 51: 右Tail_B_3
+INFO:root:Joint 52: 右Tail_B_4
+INFO:root:Joint 53: 右Tail_B_5
+INFO:root:Joint 54: 右Tail_B_6
+INFO:root:Joint 55: 右Tail_B_7
+INFO:root:Joint 56: 右Tail_B_8
+INFO:root:Joint 57: 右Tail_B_9
+INFO:root:Joint 58: 右Tail_B_10
+INFO:root:Joint 59: 右Tail_B_11
+INFO:root:Joint 60: 右Tail_B_12
+INFO:root:Joint 61: 右Tail_B_13
+INFO:root:Joint 62: 右Tail_B_14
+INFO:root:Joint 63: 右Tail_B_15
+INFO:root:Joint 64: 右Tail_B_16
+INFO:root:Joint 65: 右Tail_B_17
+INFO:root:Joint 66: 右Tail_B_18
+INFO:root:Joint 67: 左TailROOT
+INFO:root:Joint 68: 左Tail_A_0
+INFO:root:Joint 69: 左Tail_A_1
+INFO:root:Joint 70: 左Tail_A_2
+INFO:root:Joint 71: 左Tail_A_3
+INFO:root:Joint 72: 左Tail_A_4
+INFO:root:Joint 73: 左Tail_A_5
+INFO:root:Joint 74: 左Tail_A_6
+INFO:root:Joint 75: 左Tail_A_7
+INFO:root:Joint 76: 左Tail_A_8
+INFO:root:Joint 77: 左Hairpin_A_0
+INFO:root:Joint 78: 左Hairpin_A_1
+INFO:root:Joint 79: 左Hairpin_A_2
+INFO:root:Joint 80: 左Hairpin_B_0
+INFO:root:Joint 81: 左Hairpin_B_1
+INFO:root:Joint 82: 左Hairpin_C_0
+INFO:root:Joint 83: 左Hairpin_C
+INFO:root:Joint 84: 左Hairpin_C_2
+INFO:root:Joint 85: 左Hairpin_C_3
+INFO:root:Joint 86: 左Hairpin_C_4
+INFO:root:Joint 87: 左Hairpin_D_0
+INFO:root:Joint 88: 左Hairpin_D_1
+INFO:root:Joint 89: 左Hairpin_D_2
+INFO:root:Joint 90: 左Hairpin_D_3
+INFO:root:Joint 91: 左Hairpin_D_4
+INFO:root:Joint 92: 左Tail_B_0
+INFO:root:Joint 93: 左Tail_B_1
+INFO:root:Joint 94: 左Tail_B_2
+INFO:root:Joint 95: 左Tail_B_3
+INFO:root:Joint 96: 左Tail_B_4
+INFO:root:Joint 97: 左Tail_B_5
+INFO:root:Joint 98: 左Tail_B_6
+INFO:root:Joint 99: 左Tail_B_7
+INFO:root:Joint 100: 左Tail_B_8
+INFO:root:Joint 101: 左Tail_B_9
+INFO:root:Joint 102: 左Tail_B_10
+INFO:root:Joint 103: 左Tail_B_11
+INFO:root:Joint 104: 左Tail_B_12
+INFO:root:Joint 105: 左Tail_B_13
+INFO:root:Joint 106: 左Tail_B_14
+INFO:root:Joint 107: 左Tail_B_15
+INFO:root:Joint 108: 左Tail_B_16
+INFO:root:Joint 109: 左Tail_B_17
+INFO:root:Joint 110: 左Tail_B_18
+INFO:root:Joint 111: Tie_0_1
+INFO:root:Joint 112: Tie_1_1
+INFO:root:Joint 113: Tie_2_1
+INFO:root:Joint 114: Tie_3_1
+INFO:root:Joint 115: Tie_4_1
+INFO:root:Joint 116: Tie_5_1
+INFO:root:Joint 117: 右Collar_0_1
+INFO:root:Joint 118: 右Collar_1_1
+INFO:root:Joint 119: 右Collar_2_1
+INFO:root:Joint 120: 右Collar_3_1
+INFO:root:Joint 121: 右Collar_4_1
+INFO:root:Joint 122: 右Collar_5_1
+INFO:root:Joint 123: 右Collar_6_1
+INFO:root:Joint 124: 右Collar_7_1
+INFO:root:Joint 125: 左Collar_0_1
+INFO:root:Joint 126: 左Collar_1_1
+INFO:root:Joint 127: 左Collar_2_1
+INFO:root:Joint 128: 左Collar_3_1
+INFO:root:Joint 129: Bow_1
+INFO:root:Joint 130: Bow_3
+INFO:root:Joint 131: Bow_5
+INFO:root:Joint 132: Bow_7
+INFO:root:Joint 133: Bow_8
+INFO:root:Joint 134: Bow_10
+INFO:root:Joint 135: Bow_11
+INFO:root:Joint 136: Bow_12
+INFO:root:Joint 137: Dress_0_0
+INFO:root:Joint 138: Dress_0_1
+INFO:root:Joint 139: Dress_0_2
+INFO:root:Joint 140: Dress_0_3
+INFO:root:Joint 141: Dress_0_4
+INFO:root:Joint 142: Dress_0_5
+INFO:root:Joint 143: Dress_0_6
+INFO:root:Joint 144: Dress_0_7
+INFO:root:Joint 145: Dress_0_8
+INFO:root:Joint 146: Dress_0_9
+INFO:root:Joint 147: Dress_0_10
+INFO:root:Joint 148: Dress_0_11
+INFO:root:Joint 149: Dress_0_12
+INFO:root:Joint 150: Dress_0_13
+INFO:root:Joint 151: Dress_0_14
+INFO:root:Joint 152: Dress_0_15
+INFO:root:Joint 153: Dress_0_16
+INFO:root:Joint 154: Dress_0_17
+INFO:root:Joint 155: Dress_0_18
+INFO:root:Joint 156: Dress_0_19
+INFO:root:Joint 157: Dress_1_0
+INFO:root:Joint 158: Dress_1_1
+INFO:root:Joint 159: Dress_1_2
+INFO:root:Joint 160: Dress_1_3
+INFO:root:Joint 161: Dress_1_4
+INFO:root:Joint 162: Dress_1_5
+INFO:root:Joint 163: Dress_1_6
+INFO:root:Joint 164: Dress_1_7
+INFO:root:Joint 165: Dress_1_8
+INFO:root:Joint 166: Dress_1_9
+INFO:root:Joint 167: Dress_1_10
+INFO:root:Joint 168: Dress_1_11
+INFO:root:Joint 169: Dress_1_12
+INFO:root:Joint 170: Dress_1_13
+INFO:root:Joint 171: Dress_1_14
+INFO:root:Joint 172: Dress_1_15
+INFO:root:Joint 173: Dress_1_16
+INFO:root:Joint 174: Dress_1_17
+INFO:root:Joint 175: Dress_1_18
+INFO:root:Joint 176: Dress_1_19
+INFO:root:Joint 177: Dress_2_0
+INFO:root:Joint 178: Dress_2_1
+INFO:root:Joint 179: Dress_2_2
+INFO:root:Joint 180: Dress_2_3
+INFO:root:Joint 181: Dress_2_4
+INFO:root:Joint 182: Dress_2_5
+INFO:root:Joint 183: Dress_2_6
+INFO:root:Joint 184: Dress_2_7
+INFO:root:Joint 185: Dress_2_8
+INFO:root:Joint 186: Dress_2_9
+INFO:root:Joint 187: Dress_2_10
+INFO:root:Joint 188: Dress_2_11
+INFO:root:Joint 189: Dress_2_12
+INFO:root:Joint 190: Dress_2_13
+INFO:root:Joint 191: Dress_2_14
+INFO:root:Joint 192: Dress_2_15
+INFO:root:Joint 193: Dress_2_16
+INFO:root:Joint 194: Dress_2_17
+INFO:root:Joint 195: Dress_2_18
+INFO:root:Joint 196: Dress_2_19
+INFO:root:Joint 197: Dress_3_0
+INFO:root:Joint 198: Dress_3_1
+INFO:root:Joint 199: Dress_3_2
+INFO:root:Joint 200: Dress_3_3
+INFO:root:Joint 201: Dress_3_4
+INFO:root:Joint 202: Dress_3_5
+INFO:root:Joint 203: Dress_3_6
+INFO:root:Joint 204: Dress_3_7
+INFO:root:Joint 205: Dress_3_8
+INFO:root:Joint 206: Dress_3_9
+INFO:root:Joint 207: Dress_3_10
+INFO:root:Joint 208: Dress_3_11
+INFO:root:Joint 209: Dress_3_12
+INFO:root:Joint 210: Dress_3_13
+INFO:root:Joint 211: Dress_3_14
+INFO:root:Joint 212: Dress_3_15
+INFO:root:Joint 213: Dress_3_16
+INFO:root:Joint 214: Dress_3_17
+INFO:root:Joint 215: Dress_3_18
+INFO:root:Joint 216: Dress_3_19
+INFO:root:Joint 217: Dress_4_1
+INFO:root:Joint 218: Dress_4_2
+INFO:root:Joint 219: Dress_4_3
+INFO:root:Joint 220: Dress_4_4
+INFO:root:Joint 221: Dress_4_5
+INFO:root:Joint 222: Dress_4_6
+INFO:root:Joint 223: Dress_4_7
+INFO:root:Joint 224: Dress_4_8
+INFO:root:Joint 225: Dress_4_9
+INFO:root:Joint 226: Dress_4_10
+INFO:root:Joint 227: Dress_4_11
+INFO:root:Joint 228: Dress_4_12
+INFO:root:Joint 229: Dress_4_13
+INFO:root:Joint 230: Dress_4_14
+INFO:root:Joint 231: Dress_4_15
+INFO:root:Joint 232: Dress_4_16
+INFO:root:Joint 233: Dress_4_17
+INFO:root:Joint 234: Dress_4_18
+INFO:root:Joint 235: Dress_4_19
+INFO:root:Joint 236: Dress_5_1
+INFO:root:Joint 237: Dress_5_2
+INFO:root:Joint 238: Dress_5_3
+INFO:root:Joint 239: Dress_5_4
+INFO:root:Joint 240: Dress_5_5
+INFO:root:Joint 241: Dress_5_6
+INFO:root:Joint 242: Dress_5_7
+INFO:root:Joint 243: Dress_5_8
+INFO:root:Joint 244: Dress_5_9
+INFO:root:Joint 245: Dress_5_10
+INFO:root:Joint 246: Dress_5_11
+INFO:root:Joint 247: Dress_5_12
+INFO:root:Joint 248: Dress_5_13
+INFO:root:Joint 249: Dress_5_14
+INFO:root:Joint 250: Dress_5_15
+INFO:root:Joint 251: Dress_5_16
+INFO:root:Joint 252: Dress_5_17
+INFO:root:Joint 253: Dress_5_18
+INFO:root:Joint 254: Dress_5_19
+INFO:root:Joint 255: Dress_6_1
+INFO:root:Joint 256: Dress_6_2
+INFO:root:Joint 257: Dress_6_3
+INFO:root:Joint 258: Dress_6_4
+INFO:root:Joint 259: Dress_6_5
+INFO:root:Joint 260: Dress_6_6
+INFO:root:Joint 261: Dress_6_7
+INFO:root:Joint 262: Dress_6_8
+INFO:root:Joint 263: Dress_6_9
+INFO:root:Joint 264: Dress_6_10
+INFO:root:Joint 265: Dress_6_11
+INFO:root:Joint 266: Dress_6_12
+INFO:root:Joint 267: Dress_6_13
+INFO:root:Joint 268: Dress_6_14
+INFO:root:Joint 269: Dress_6_15
+INFO:root:Joint 270: Dress_6_16
+INFO:root:Joint 271: Dress_6_17
+INFO:root:Joint 272: Dress_6_18
+INFO:root:Joint 273: Dress_6_19
+INFO:root:Joint 274: DressH_0_0
+INFO:root:Joint 275: DressH_0_1
+INFO:root:Joint 276: DressH_0_2
+INFO:root:Joint 277: DressH_0_3
+INFO:root:Joint 278: DressH_0_4
+INFO:root:Joint 279: DressH_0_5
+INFO:root:Joint 280: DressH_0_6
+INFO:root:Joint 281: DressH_0_7
+INFO:root:Joint 282: DressH_0_8
+INFO:root:Joint 283: DressH_0_9
+INFO:root:Joint 284: DressH_0_10
+INFO:root:Joint 285: DressH_0_11
+INFO:root:Joint 286: DressH_0_12
+INFO:root:Joint 287: DressH_0_13
+INFO:root:Joint 288: DressH_0_14
+INFO:root:Joint 289: DressH_0_15
+INFO:root:Joint 290: DressH_0_16
+INFO:root:Joint 291: DressH_0_17
+INFO:root:Joint 292: DressH_0_18
+INFO:root:Joint 293: DressH_0_19
+INFO:root:Joint 294: DressH_1_0
+INFO:root:Joint 295: DressH_1_1
+INFO:root:Joint 296: DressH_1_2
+INFO:root:Joint 297: DressH_1_3
+INFO:root:Joint 298: DressH_1_4
+INFO:root:Joint 299: DressH_1_5
+INFO:root:Joint 300: DressH_1_6
+INFO:root:Joint 301: DressH_1_7
+INFO:root:Joint 302: DressH_1_8
+INFO:root:Joint 303: DressH_1_9
+INFO:root:Joint 304: DressH_1_10
+INFO:root:Joint 305: DressH_1_11
+INFO:root:Joint 306: DressH_1_12
+INFO:root:Joint 307: DressH_1_13
+INFO:root:Joint 308: DressH_1_14
+INFO:root:Joint 309: DressH_1_15
+INFO:root:Joint 310: DressH_1_16
+INFO:root:Joint 311: DressH_1_17
+INFO:root:Joint 312: DressH_1_18
+INFO:root:Joint 313: DressH_1_19
+INFO:root:Joint 314: DressH_2_0
+INFO:root:Joint 315: DressH_2_1
+INFO:root:Joint 316: DressH_2_2
+INFO:root:Joint 317: DressH_2_3
+INFO:root:Joint 318: DressH_2_4
+INFO:root:Joint 319: DressH_2_5
+INFO:root:Joint 320: DressH_2_6
+INFO:root:Joint 321: DressH_2_7
+INFO:root:Joint 322: DressH_2_8
+INFO:root:Joint 323: DressH_2_9
+INFO:root:Joint 324: DressH_2_10
+INFO:root:Joint 325: DressH_2_11
+INFO:root:Joint 326: DressH_2_12
+INFO:root:Joint 327: DressH_2_13
+INFO:root:Joint 328: DressH_2_14
+INFO:root:Joint 329: DressH_2_15
+INFO:root:Joint 330: DressH_2_16
+INFO:root:Joint 331: DressH_2_17
+INFO:root:Joint 332: DressH_2_18
+INFO:root:Joint 333: DressH_2_19
+INFO:root:Joint 334: DressH_3_0
+INFO:root:Joint 335: DressH_3_1
+INFO:root:Joint 336: DressH_3_2
+INFO:root:Joint 337: DressH_3_3
+INFO:root:Joint 338: DressH_3_4
+INFO:root:Joint 339: DressH_3_5
+INFO:root:Joint 340: DressH_3_6
+INFO:root:Joint 341: DressH_3_7
+INFO:root:Joint 342: DressH_3_8
+INFO:root:Joint 343: DressH_3_9
+INFO:root:Joint 344: DressH_3_10
+INFO:root:Joint 345: DressH_3_11
+INFO:root:Joint 346: DressH_3_12
+INFO:root:Joint 347: DressH_3_13
+INFO:root:Joint 348: DressH_3_14
+INFO:root:Joint 349: DressH_3_15
+INFO:root:Joint 350: DressH_3_16
+INFO:root:Joint 351: DressH_3_17
+INFO:root:Joint 352: DressH_3_18
+INFO:root:Joint 353: DressH_3_19
+INFO:root:Joint 354: DressH_4_1
+INFO:root:Joint 355: DressH_4_2
+INFO:root:Joint 356: DressH_4_3
+INFO:root:Joint 357: DressH_4_4
+INFO:root:Joint 358: DressH_4_5
+INFO:root:Joint 359: DressH_4_6
+INFO:root:Joint 360: DressH_4_7
+INFO:root:Joint 361: DressH_4_8
+INFO:root:Joint 362: DressH_4_9
+INFO:root:Joint 363: DressH_4_10
+INFO:root:Joint 364: DressH_4_11
+INFO:root:Joint 365: DressH_4_12
+INFO:root:Joint 366: DressH_4_13
+INFO:root:Joint 367: DressH_4_14
+INFO:root:Joint 368: DressH_4_15
+INFO:root:Joint 369: DressH_4_16
+INFO:root:Joint 370: DressH_4_17
+INFO:root:Joint 371: DressH_4_18
+INFO:root:Joint 372: DressH_5_1
+INFO:root:Joint 373: DressH_5_2
+INFO:root:Joint 374: DressH_5_3
+INFO:root:Joint 375: DressH_5_4
+INFO:root:Joint 376: DressH_5_5
+INFO:root:Joint 377: DressH_5_6
+INFO:root:Joint 378: DressH_5_7
+INFO:root:Joint 379: DressH_5_8
+INFO:root:Joint 380: DressH_5_9
+INFO:root:Joint 381: DressH_5_10
+INFO:root:Joint 382: DressH_5_11
+INFO:root:Joint 383: DressH_5_12
+INFO:root:Joint 384: DressH_5_13
+INFO:root:Joint 385: DressH_5_14
+INFO:root:Joint 386: DressH_5_15
+INFO:root:Joint 387: DressH_5_16
+INFO:root:Joint 388: DressH_5_17
+INFO:root:Joint 389: DressH_5_18
+INFO:root:Joint 390: DressH_6_1
+INFO:root:Joint 391: DressH_6_2
+INFO:root:Joint 392: DressH_6_3
+INFO:root:Joint 393: DressH_6_4
+INFO:root:Joint 394: DressH_6_5
+INFO:root:Joint 395: DressH_6_6
+INFO:root:Joint 396: DressH_6_7
+INFO:root:Joint 397: DressH_6_8
+INFO:root:Joint 398: DressH_6_9
+INFO:root:Joint 399: DressH_6_10
+INFO:root:Joint 400: DressH_6_11
+INFO:root:Joint 401: DressH_6_12
+INFO:root:Joint 402: DressH_6_13
+INFO:root:Joint 403: DressH_6_14
+INFO:root:Joint 404: DressH_6_15
+INFO:root:Joint 405: DressH_6_16
+INFO:root:Joint 406: DressH_6_17
+INFO:root:Joint 407: DressH_6_18
+INFO:root:Joint 408: 左Shair_7锤
+INFO:root:Joint 409: 左Shair_6锤
+INFO:root:Joint 410: 左Shair_5锤
+INFO:root:Joint 411: 左Shair_3锤
+INFO:root:Joint 412: 左Shair_2锤
+INFO:root:Joint 413: 左Shair_1锤
+INFO:root:Joint 414: 右Shair_7锤
+INFO:root:Joint 415: 右Shair_6锤
+INFO:root:Joint 416: 右Shair_5锤
+INFO:root:Joint 417: 右Shair_3锤
+INFO:root:Joint 418: 右Shair_2锤
+INFO:root:Joint 419: 右Shair_1锤
+INFO:root:Joint 420: Flower锤
+INFO:root:Joint 421: Fhair_9锤
+INFO:root:Joint 422: Fhair_8锤
+INFO:root:Joint 423: Fhair_7锤
+INFO:root:Joint 424: Fhair_5锤
+INFO:root:Joint 425: Fhair_4锤
+INFO:root:Joint 426: Fhair_3锤
+INFO:root:Joint 427: Fhair_2锤
+INFO:root:Joint 428: Fhair_1锤
+INFO:root:Joint 429: Fhair_1补
+INFO:root:Joint 430: Fhair_2补
+INFO:root:Joint 431: Fhair_3补
+INFO:root:Joint 432: Fhair_4补
+INFO:root:Joint 433: Fhair_5补
+INFO:root:Joint 434: Fhair_7补
+INFO:root:Joint 435: Fhair_8补
+INFO:root:Joint 436: Fhair_9补
+INFO:root:Joint 437: Flower补
+INFO:root:Joint 438: 右Shair_1补
+INFO:root:Joint 439: 右Shair_2补
+INFO:root:Joint 440: 右Shair_3补
+INFO:root:Joint 441: 右Shair_5补
+INFO:root:Joint 442: 右Shair_6补
+INFO:root:Joint 443: 右Shair_7补
+INFO:root:Joint 444: 左Shair_1补
+INFO:root:Joint 445: 左Shair_2补
+INFO:root:Joint 446: 左Shair_3补
+INFO:root:Joint 447: 左Shair_5补
+INFO:root:Joint 448: 左Shair_6补
+INFO:root:Joint 449: 左Shair_7补
+INFO:root:----- Loaded 450 joints.
+INFO:root: Finished loading.
+INFO:root:----------------------------------------
+INFO:root: mmd_tools.pmx module
+INFO:root:****************************************
+INFO:root:****************************************
+INFO:root: mmd_tools.import_pmx module
+INFO:root:----------------------------------------
+INFO:root: Start to load model data form a pmx file
+INFO:root:            by the mmd_tools.pmx modlue.
+INFO:root:
+INFO:root:Cleaning PMX data...
+INFO:root:   (faces is clean)
+INFO:root:   (vertices is clean)
+INFO:root:   - Done!!
+INFO:root:Importing 3 additional uvs
+INFO:root: - UV1...(uv channels)
+INFO:root:	- zw are all zeros: UV1
+INFO:root: - UV2...(uv channels)
+INFO:root:	- zw are all zeros: UV2
+INFO:root: - UV3...(uv channels)
+INFO:root:	- zw are all zeros: UV3
+INFO:root:Setting custom normals...
+INFO:root:   - Done!!
+INFO:root:Stored 1544 SDEF vertices
+WARNING:root: * connected: 右足ＩＫ (2)-> 右足ＩＫ先
+WARNING:root: * connected: 右つま先ＩＫ (1)-> 右つま先ＩＫ先
+WARNING:root: * connected: 左足ＩＫ (2)-> 左足ＩＫ先
+WARNING:root: * connected: 左つま先ＩＫ (1)-> 左つま先ＩＫ先
+WARNING:root: * connected: 右親指０ (1)-> 右親指１
+WARNING:root: * connected: 左親指０ (1)-> 左親指１
+WARNING:root: * connected: 右Ear_1 (1)-> 右Ear_2
+WARNING:root: * connected: 左Ear_1 (1)-> 左Ear_2
+WARNING:root: * connected: 右TailROOT (6)-> 右Tail_A_0
+WARNING:root: * connected: 左TailROOT (6)-> 左Tail_A_0
+INFO:root:Update IK of 右ひざ: 40 -> 200
+INFO:root:Update IK of 右足首: 3 -> 15
+INFO:root:Update IK of 左ひざ: 40 -> 200
+INFO:root:Update IK of 左足首: 3 -> 15
+INFO:root: Finished importing the model in 3.153764 seconds.
+INFO:root:----------------------------------------
+INFO:root: mmd_tools.import_pmx module
+INFO:root:****************************************
+Blender 3.0.1 (hash dc2d18018171 built 2022-01-26 00:40:57)
+/run/user/1001/gvfs/ non-existent directory
+Info: Imported MMD model from "/home/runner/work/mhgu-skin-lab/mhgu-skin-lab/model/椿_更新/椿.pmx"
+Info: Imported MMD model from "/home/runner/work/mhgu-skin-lab/mhgu-skin-lab/model/椿_更新/椿.pmx"
+[LAB] mmd: 椿_arm bones: 540
+Info: 已应用 MMD T 姿势，更新 12008 个顶点
+Info: 已烘焙握持：5903 个顶点
+Info: 已为 4 个分件绑定基础贴图
+Info: 已应用 MMD T 姿势，更新 12008 个顶点
+Info: 已烘焙握持：5903 个顶点
+文件反量化系数 = 97.35269; 网格对象缩放 = (1.0, 1.0, 1.0)
+骨架已创建: 254 根骨骼 (反量化系数 97.35269)
+模型已居中 (XY_GROUND) 平移 = (-0.1502, 0.1375, 0.0878)
+  平移量已记录到场景 MT_CenterOffset; 导出时会自动换算回文件坐标, 不会造成进游戏后整体偏移
+MOD 文件导入完成: /tmp/body_galbrena.mod
+Info: 已为 4 个分件绑定基础贴图
+[LAB] tpl: test/body_galbrena.arc mt bones: 254 tpl meshes: 4 ['Mesh_001_0x14d40022_LODx255_MatID:16_Group:0_DisplayMode:4_Type', 'Mesh_002_0x14d40022_LODx255_MatID:16_Group:0_DisplayMode:4_Type', 'Mesh_003_0x14d40022_LODx255_MatID:16_Group:0_DisplayMode:4_Type'] verts: 133956
+[LAB] template mesh bbox min (-0.7403 -0.1480 0.0000) max (0.7403 0.1480 0.8036) size (1.4805 0.2960 0.8036)
+[LAB] template b_1 head (-0.0111 -0.0298 0.2770) tail (-0.0111 -0.0297 0.1750)
+[LAB] template b_1 z - mesh min z = 0.2770 ; mesh height = 0.8036 ; ratio = 0.345 (manusia normal ~0.50-0.58)
+[LAB] template slot z: {1: 0.277, 2: 0.2085, 3: -0.2415, 4: -0.6947, 5: 0.2085, 6: -0.2415, 7: -0.6947, 8: 0.2736, 9: 0.2737, 10: 0.71, 11: 0.8058, 12: 0.6747, 13: 0.6747, 14: 0.6747, 15: 0.6747, 16: 0.6747, 17: 0.6747, 18: 0.6747, 19: 0.6747}
+[LAB] preview software ditulis: diag/soft_template_front.png
+[LAB] preview software ditulis: diag/soft_template_side.png
+[LAB] mmd_before_align mesh bbox min (-0.6396 -0.1660 0.0001) max (0.6396 0.4479 1.6336) size (1.2793 0.6139 1.6335)
+[LAB] mmd_before_align b_1 head (-0.0111 -0.0298 0.2770) tail (-0.0111 -0.0297 0.1750)
+[LAB] mmd_before_align b_1 z - mesh min z = 0.2770 ; mesh height = 1.6335 ; ratio = 0.170 (manusia normal ~0.50-0.58)
+[LAB] mmd_before_align slot z: {1: 0.277, 2: 0.2085, 3: -0.2415, 4: -0.6947, 5: 0.2085, 6: -0.2415, 7: -0.6947, 8: 0.2736, 9: 0.2737, 10: 0.71, 11: 0.8058, 12: 0.6747, 13: 0.6747, 14: 0.6747, 15: 0.6747, 16: 0.6747, 17: 0.6747, 18: 0.6747, 19: 0.6747}
+[LAB] SKIP_ALIGN=1: mmd_align_body dilewati (tinggi mesh tetap)
+Error: 请重新对齐身体骨骼：MT b_1 (-0.011082, -0.029808, 0.277036)，MMD 下半身 (0.000000, -0.003704, 0.972871)，误差 0.696413 > 0.0001
+Traceback (most recent call last):
+  File "/home/runner/work/mhgu-skin-lab/mhgu-skin-lab/build_skin.py", line 139, in <module>
+    main()
+  File "/home/runner/work/mhgu-skin-lab/mhgu-skin-lab/build_skin.py", line 70, in main
+    getattr(bpy.ops.mt_framework, op)()
+  File "/home/runner/work/mhgu-skin-lab/mhgu-skin-lab/blender-3.0.1-linux-x64/3.0/scripts/modules/bpy/ops.py", line 132, in __call__
+    ret = _op_call(self.idname_py(), None, kw)
+RuntimeError: Error: 请重新对齐身体骨骼：MT b_1 (-0.011082, -0.029808, 0.277036)，MMD 下半身 (0.000000, -0.003704, 0.972871)，误差 0.696413 > 0.0001
+
+Error: 请重新对齐身体骨骼：MT b_1 (-0.011082, -0.029808, 0.277036)，MMD 下半身 (0.000000, -0.003704, 0.972871)，误差 0.696413 > 0.0001
+[LAB] scale_report.json ditulis
+
+Blender quit

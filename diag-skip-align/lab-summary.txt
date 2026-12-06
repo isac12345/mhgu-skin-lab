@@ -1,0 +1,14 @@
+[LAB] mmd: 椿_arm bones: 540
+[LAB] tpl: test/body_galbrena.arc mt bones: 254 tpl meshes: 4 ['Mesh_001_0x14d40022_LODx255_MatID:16_Group:0_DisplayMode:4_Type', 'Mesh_002_0x14d40022_LODx255_MatID:16_Group:0_DisplayMode:4_Type', 'Mesh_003_0x14d40022_LODx255_MatID:16_Group:0_DisplayMode:4_Type'] verts: 133956
+[LAB] template mesh bbox min (-0.7403 -0.1480 0.0000) max (0.7403 0.1480 0.8036) size (1.4805 0.2960 0.8036)
+[LAB] template b_1 head (-0.0111 -0.0298 0.2770) tail (-0.0111 -0.0297 0.1750)
+[LAB] template b_1 z - mesh min z = 0.2770 ; mesh height = 0.8036 ; ratio = 0.345 (manusia normal ~0.50-0.58)
+[LAB] template slot z: {1: 0.277, 2: 0.2085, 3: -0.2415, 4: -0.6947, 5: 0.2085, 6: -0.2415, 7: -0.6947, 8: 0.2736, 9: 0.2737, 10: 0.71, 11: 0.8058, 12: 0.6747, 13: 0.6747, 14: 0.6747, 15: 0.6747, 16: 0.6747, 17: 0.6747, 18: 0.6747, 19: 0.6747}
+[LAB] preview software ditulis: diag/soft_template_front.png
+[LAB] preview software ditulis: diag/soft_template_side.png
+[LAB] mmd_before_align mesh bbox min (-0.6396 -0.1660 0.0001) max (0.6396 0.4479 1.6336) size (1.2793 0.6139 1.6335)
+[LAB] mmd_before_align b_1 head (-0.0111 -0.0298 0.2770) tail (-0.0111 -0.0297 0.1750)
+[LAB] mmd_before_align b_1 z - mesh min z = 0.2770 ; mesh height = 1.6335 ; ratio = 0.170 (manusia normal ~0.50-0.58)
+[LAB] mmd_before_align slot z: {1: 0.277, 2: 0.2085, 3: -0.2415, 4: -0.6947, 5: 0.2085, 6: -0.2415, 7: -0.6947, 8: 0.2736, 9: 0.2737, 10: 0.71, 11: 0.8058, 12: 0.6747, 13: 0.6747, 14: 0.6747, 15: 0.6747, 16: 0.6747, 17: 0.6747, 18: 0.6747, 19: 0.6747}
+[LAB] SKIP_ALIGN=1: mmd_align_body dilewati (tinggi mesh tetap)
+[LAB] scale_report.json ditulis

@@ -27,17 +27,30 @@ terakhir). Tidak ada token atau kredensial di repo ini.
 - mesh sesudah align/bind: 0,2488 x 0,1194 x 0,3178
 - skeleton (bone head z): -0,6108 .. 0,9820
 
-## Yang belum dijalankan
+## Hasil tes skip_align (run 47597062460, GAGAL di tengah)
 
-Tes `skip_align=true` (patch v2 dari Claude) belum bisa dijalankan karena file
-`mhgu-skin-lab-diag-patch-v2.zip` belum ada di HP. Setelah ada:
+Flag `skip_align=true` sudah dicoba. `mmd_align_body` terlewati dan tinggi mesh
+tetap 1,6335, tetapi `mmd_migrate_bones` menolak jalan:
 
-```sh
-gh workflow run build-skin.yml -R isac12345/mhgu-skin-lab -f skip_align=true
+```text
+Error: 请重新对齐身体骨骼：MT b_1 (-0.011082, -0.029808, 0.277036)，
+MMD 下半身 (0.000000, -0.003704, 0.972871)，误差 0.696413 > 0.0001
 ```
 
-Harapan: tinggi mesh sesudah bind 1,5-1,7 dan rasio b_1/tinggi mesh 0,5-0,6.
-Kalau tidak, periksa hipotesis berikutnya.
+Blender berhenti sebelum bind. `out/` kosong, artifact `skin-out` tidak ada,
+`preview.png` dan render after_bind tidak dibuat. Job tetap hijau karena
+`blender ... | tee` memakai exit code `tee`, bukan Blender. Bukti lengkap di
+`diag-skip-align/`.
+
+Catatan penting: di `scale_report.json`, `mmd_before_align.b1_head` sama persis
+dengan `template.b1_head`. Itu bone MT, bukan bone MMD. Posisi hip MMD yang
+sebenarnya ada di pesan error: z = 0,9729. Jarak hip-di-atas-kaki template =
+0,2770 - (-0,6947) = 0,9717, hampir sama dengan 0,9729. Artinya model MMD
+sebenarnya sudah seukuran skeleton sebelum align; skala 0,1945 dari
+`mmd_align_body` yang keliru.
+
+Hipotesis berikutnya: align hanya boleh menggeser/merotasi (turun ~0,696),
+tanpa menskalakan; atau skala dikembalikan setelah align.
 
 ## Isi repo
 

@@ -52,6 +52,7 @@ def main():
     os.makedirs("diag", exist_ok=True)
     tpl_rec = D.measure("template", mt, tpl_meshes)
     orig_names = {b.name for b in mt.data.bones}  # 254 tulang asli, sebelum migrasi
+    old_heads = {b.name: tuple(b.head_local) for b in mt.data.bones}
     tpl_bb = D.mesh_bbox(tpl_meshes)
     D.soft_preview("template", mt, tpl_meshes)
     for o in tpl_meshes:
@@ -141,14 +142,34 @@ def main():
     meshes[0].select_set(True)
     bpy.context.view_layer.objects.active = meshes[0]
 
+    if os.environ.get("WRITEBACK") == "1":
+        import skeleton_fit
+        try:
+            skeleton_fit.fit_skeleton(mt, orig_names, old_heads, log=log, report=D.REPORT)
+            D.soft_preview("after_fit", mt, [meshes[0]], tpl_bb)
+        except Exception:
+            traceback.print_exc()
+            D.REPORT["writeback_error"] = traceback.format_exc()
+            log("WRITEBACK gagal; export lanjut tanpa write-back")
+        deselect()
+        meshes[0].select_set(True)
+        bpy.context.view_layer.objects.active = meshes[0]
+
     os.makedirs("out", exist_ok=True)
     bpy.ops.mt_framework.export_mod(filepath=os.path.abspath("out/body.arc"), embed_atlas=textured)
     if os.environ.get("IDENTITY_LUT") == "1":  # JANGAN dipakai: bikin T-pose di game
         log("lut: body.arc", bone_lut.fix_arc("out/body.arc"), "MOD -> identitas")
-    _alpha = os.environ.get("ALPHA_VALUE", "255")
+    _alpha = os.environ.get("ALPHA_VALUE", "off")
     if _alpha != "off":
         import alpha_fix
         log("alpha_fix: entri diubah =", alpha_fix.patch_arc("out/body.arc", int(_alpha), log=log))
+    if os.environ.get("ATLAS_FIX", "1") == "1":
+        import atlas_fix
+        try:
+            log("atlas_fix: entri diubah =", atlas_fix.patch_arc("out/body.arc", diag_dir="diag", log=log))
+        except Exception:
+            traceback.print_exc()
+            log("atlas_fix gagal; lanjut tanpa")
     log("out:", [(f, os.path.getsize(os.path.join("out", f))) for f in os.listdir("out")])
 
     # Empty arcs for the remaining slots so vanilla armor pieces do not show.
@@ -169,6 +190,14 @@ def main():
             bone_lut.fix_arc("out/%s.arc" % part)
         log(part, "empty export:", os.path.getsize("out/%s.arc" % part))
 
+    if os.environ.get("WRITEBACK") == "1":
+        import skeleton_fit
+        try:
+            skeleton_fit.copy_bone_section("out/body.arc", ["out/%s.arc" % p for p in ("arm", "helm", "leg", "wst")],
+                                           log=log, report=D.REPORT)
+        except Exception:
+            traceback.print_exc()
+            log("copy_bone_section gagal")
     log("out:", [(f, os.path.getsize(os.path.join("out", f))) for f in sorted(os.listdir("out"))])
 
     # Round trip: import the exported body.arc into a clean scene and count meshes.

@@ -14,7 +14,11 @@ on:
       alpha_value:
         description: "Nilai tetap peta +A (0-255, atau off)"
         type: string
-        default: "255"
+        default: "off"
+      writeback:
+        description: "Tulis ulang posisi skeleton ke file (uji sendi)"
+        type: boolean
+        default: false
 
 jobs:
   build:
@@ -56,7 +60,8 @@ jobs:
 
       - name: Build
         env:
-          ALPHA_VALUE: ${{ inputs.alpha_value || '255' }}
+          ALPHA_VALUE: ${{ inputs.alpha_value || 'off' }}
+          WRITEBACK: ${{ inputs.writeback && '1' || '0' }}
         run: |
           set -o pipefail
           mkdir -p diag out

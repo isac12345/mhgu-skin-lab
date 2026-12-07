@@ -1,0 +1,5 @@
+./skins/Camellya/romfs/nativeNX/arc/player/com/f/002/arm.arc
+./skins/Camellya/romfs/nativeNX/arc/player/com/f/002/body.arc
+./skins/Camellya/romfs/nativeNX/arc/player/com/f/002/helm.arc
+./skins/Camellya/romfs/nativeNX/arc/player/com/f/002/leg.arc
+./skins/Camellya/romfs/nativeNX/arc/player/com/f/002/wst.arc
